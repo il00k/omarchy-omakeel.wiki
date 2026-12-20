@@ -1,4 +1,4 @@
-**OmaKeel v1.4.0**
+**OmaKeel v1.4.1**
 
 - [[Home]]
 - [[Installation and removal]]

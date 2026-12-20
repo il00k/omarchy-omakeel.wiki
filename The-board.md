@@ -17,6 +17,10 @@ omarchy-shell shell summon io.github.il00k.omakeel '{}'
 
 Each detail pane is split into **Overview**, **Proof & location**, **CVEs**, and **Recommended fix**. CVE ids link to the Arch Security Tracker, with an **NVD** link beside them.
 
+## Board size
+
+The board opens as a compact card (up to 980×680). **Expand** in the header, or `F11`, fills the screen with a comfortable margin, and **Restore** or `F11` goes back. Drag the grip in the bottom-right corner to draw the board out to any size that fits your screen, and double-click the grip to return to the default. The board keeps its size when you close and reopen it, until the shell reloads.
+
 ## Proof and location
 
 **Copy proof** copies the snippet. **Open folder** opens an existing folder, and **Open file** opens only a regular, non-executable text or config file. Programs, libraries, `.desktop` launchers, and anything under `/proc`, `/sys`, or `/dev` are never opened. **Copy path** is always there when a path is listed.

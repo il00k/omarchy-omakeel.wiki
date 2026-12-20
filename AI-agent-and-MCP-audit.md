@@ -33,6 +33,8 @@ Files over 1 MiB are not read, and caches, transcripts and project history are s
 | `agent-mcp-drift` | An MCP server's command or settings changed since you last accepted them | MCP04 | Warning when new, quiet after |
 | `agent-skill-drift` | A skill file changed since you last accepted it | AST07 | Warning when new, quiet after |
 
+Since v1.4.1, the injection check reads the sentence around a match, so security and policy prose is not flagged. The exfiltration pattern matches verb forms only, so a noun mention such as "data exfiltration" is not a hit. A match is skipped when the same sentence forbids or guards against it ("never ignore previous instructions"), and a quoted example is skipped when the line later rejects it ("... \"ignore previous instructions,\" ... do not follow it"). "Do not tell the user", "don't inform the user", and "don't let the user know" are still flagged, but "don't tell the user to ..." wording advice is not. The proof names the pattern and the phrase that matched. The audit also walks `~/.gemini/skills/`, `~/.cursor/skills/`, and `~/.config/opencode/skills/`.
+
 ## Redaction
 
 OmaKeel never stores, prints or shows any part of a secret value. A finding carries the key name, the line number, the provider name and the host of a base URL, and each proof line says `[redacted]` where a value would be.
