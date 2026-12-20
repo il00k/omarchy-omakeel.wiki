@@ -1,1 +1,53 @@
-Welcome to the omarchy-omakeel wiki!
+# OmaKeel
+
+**Pages:** [[Home]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
+
+![OmaKeel preview](https://raw.githubusercontent.com/il00k/omarchy-omakeel/main/preview.png)
+
+OmaKeel (v1.4.0) is a quiet security posture monitor for the Omarchy bar. It stays hidden while your machine is clean, and when something needs attention it says what, why it matters here, and how to fix it.
+
+It ranks findings by their real blast radius on this machine: whether an exploited CVE is loaded by a running program, whether a service is reachable past the firewall, and whether a kernel fix is waiting for a reboot. It also audits the AI agent setup in your home folder (Claude Code, Codex, Gemini, Cursor, Grok, T3, the shared `.agents` skills, OpenCode, and `.mcp.json`). That check is offline and static. It never runs an agent or an MCP server.
+
+- Repository: [github.com/il00k/omarchy-omakeel](https://github.com/il00k/omarchy-omakeel)
+- Plugin id: `io.github.il00k.omakeel`
+- License: MIT
+
+## What it watches
+
+| Level | Bar | Examples |
+| --- | --- | --- |
+| **Urgent** (red) | shown | A CVE on CISA's exploited list, a vulnerable package in use by a running program, a kernel waiting for reboot, a Docker or local service on every interface that the firewall does not block, an AI agent base URL that sends requests to an unknown host |
+| **Warning** (amber) | shown | A high-severity CVE with a pacman fix ready, the firewall (ufw) off or missing, a new port that the firewall blocks, a plaintext key or risky flag in an agent setting, a hidden or injected instruction in an agent file |
+| **Quiet** | board only | Unfixed or low/medium CVEs, known ports the firewall blocks, tool hints such as arch-audit not installed, symlinks that leave your home folder |
+
+## Main features
+
+- **Hidden until it matters.** The bar icon appears only for urgent or warning findings, and its count is the number of those.
+- **Never a false all-clear.** When a check could not run, the bar shows a neutral **?** and the card names what was not checked.
+- **Review board.** Count tiles, a **System posture** strip (kernel, reboot, firewall), filter tabs, search, snoozes, and detail cards split into **Overview**, **Proof & location**, **CVEs**, and **Recommended fix**.
+- **Verified fixes.** Each package fix is checked against your configured mirror with `checkupdates`.
+- **AI agent and MCP audit**, with a shared **MCP servers** view and a pinned baseline for drift.
+- **Opt-in intelligence**: OSV.dev lookups, CIRCL CVE details, KEV desktop alerts, firmware updates, and stale apps, all off by default.
+- **Send to agent** and **Copy fix prompt**, both ask-first and only on your click.
+- **Read-only.** The scanner never runs `sudo`, never writes to `/etc`, and never changes the firewall.
+
+## Quick install
+
+```bash
+omarchy plugin add https://github.com/il00k/omarchy-omakeel --enable
+```
+
+See [[Installation and removal]] for requirements and optional helpers.
+
+## Source documentation
+
+- [README](https://github.com/il00k/omarchy-omakeel/blob/main/README.md)
+- [Installation](https://github.com/il00k/omarchy-omakeel/blob/main/docs/installation.md)
+- [Scoring rules](https://github.com/il00k/omarchy-omakeel/blob/main/docs/scoring.md)
+- [AI agent and MCP audit](https://github.com/il00k/omarchy-omakeel/blob/main/docs/agent-audit.md)
+- [Opt-in intelligence](https://github.com/il00k/omarchy-omakeel/blob/main/docs/intel.md)
+- [The board](https://github.com/il00k/omarchy-omakeel/blob/main/docs/board.md)
+- [Snoozes](https://github.com/il00k/omarchy-omakeel/blob/main/docs/snoozes.md)
+- [Architecture](https://github.com/il00k/omarchy-omakeel/blob/main/docs/architecture.md)
+- [Troubleshooting](https://github.com/il00k/omarchy-omakeel/blob/main/docs/troubleshooting.md)
+- [Changelog](https://github.com/il00k/omarchy-omakeel/blob/main/CHANGELOG.md)

@@ -1,0 +1,56 @@
+# AI agent and MCP audit
+
+**Pages:** [[Home]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
+
+OmaKeel checks the AI agent setup in your home folder: settings, credentials, MCP servers, rules and skills. It is offline, static and read-only. It never runs an agent, an MCP server, `npx`, `uvx` or any package from a config, and it never sends anything over the network.
+
+It is switched on by default. `omakeel-scan config --set agents=off` turns it off.
+
+## What is read
+
+- `~/.claude/` and `~/.claude.json`
+- `~/.codex/`
+- `~/.gemini/`
+- `~/.cursor/`
+- `~/.grok/`, `~/.t3/` (top-level config and instruction files only)
+- `~/.agents/skills/`
+- `~/.config/opencode/`
+- `~/.mcp.json`
+
+Files over 1 MiB are not read, and caches, transcripts and project history are skipped. A symlink that leads outside your home folder is noted, and its target is never read. A link into Omarchy's own skill folder is expected and is not flagged.
+
+## Rules
+
+| Kind | What it means | OWASP | Level |
+| --- | --- | --- | --- |
+| `agent-credential-perms` | A credential file is readable by your group or other users | MCP07 | Warning. Urgent when other users can read it and it holds a key with a known provider shape |
+| `agent-plaintext-secret` | A key or token is written in an agent or MCP config | MCP01 | Warning. Urgent when other users can read the file and the key has a known provider shape |
+| `agent-risky-flag` | `bypassPermissions`, `--yolo`, `--dangerously-skip-permissions`, `Bash(*)`, `enableAllProjectMcpServers: true`, or skipping the dangerous-mode prompt | MCP07, AST03 | Warning |
+| `agent-base-url` | A model or telemetry base URL points at a host that is not a model vendor, loopback, or Tailscale | MCP01 | Urgent |
+| `agent-hidden-unicode` | Bidi overrides, zero-width characters, or Unicode tag characters in an instruction or skill file | AST01 | Warning |
+| `agent-injection` | An instruction file tells an agent to ignore its rules, hide actions from you, exfiltrate data, or pipe `curl` or `wget` into a shell | AST01 | Warning |
+| `agent-symlink-escape` | A link under an agent or skill folder resolves outside your home folder | AST01 | Quiet |
+| `agent-mcp-drift` | An MCP server's command or settings changed since you last accepted them | MCP04 | Warning when new, quiet after |
+| `agent-skill-drift` | A skill file changed since you last accepted it | AST07 | Warning when new, quiet after |
+
+## Redaction
+
+OmaKeel never stores, prints or shows any part of a secret value. A finding carries the key name, the line number, the provider name and the host of a base URL, and each proof line says `[redacted]` where a value would be.
+
+## Drift and the pin workflow
+
+The first scan records a baseline of hashes for each MCP server entry and skill file and flags nothing. Later scans flag changes as drift until you accept them:
+
+```bash
+omakeel-scan agents-pin
+```
+
+## Shared MCP view
+
+The board's **MCP servers** tab lists each MCP server once, with every agent that sets it up, and marks servers that are shared, drifted, or linked to a finding. It never shows a server's command or arguments.
+
+## Fixes
+
+Agent findings show their by-hand fix as text. **Copy fix prompt** builds a prompt for Claude Code, Codex, Gemini, Grok, or T3 Code from the redacted fields only, and **Send to agent** hands the finding to your default agent with an ask-first prompt. See [[The board]].
+
+Full details: [docs/agent-audit.md](https://github.com/il00k/omarchy-omakeel/blob/main/docs/agent-audit.md).
