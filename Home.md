@@ -4,7 +4,7 @@
 
 ![OmaKeel preview](https://raw.githubusercontent.com/il00k/omarchy-omakeel/main/preview.png)
 
-OmaKeel (v1.4.1) is a quiet security posture monitor for the Omarchy bar. It stays hidden while your machine is clean, and when something needs attention it says what, why it matters here, and how to fix it.
+OmaKeel (v1.4.2) is a quiet security posture monitor for the Omarchy bar. It stays hidden while your machine is clean, and when something needs attention it says what, why it matters here, and how to fix it.
 
 It ranks findings by their real blast radius on this machine: whether an exploited CVE is loaded by a running program, whether a service is reachable past the firewall, and whether a kernel fix is waiting for a reboot. It also audits the AI agent setup in your home folder (Claude Code, Codex, Gemini, Cursor, Grok, T3, the shared `.agents` skills, OpenCode, and `.mcp.json`). That check is offline and static. It never runs an agent or an MCP server.
 
@@ -28,7 +28,7 @@ It ranks findings by their real blast radius on this machine: whether an exploit
 - **Verified fixes.** Each package fix is checked against your configured mirror with `checkupdates`.
 - **AI agent and MCP audit**, with a shared **MCP servers** view and a pinned baseline for drift.
 - **Opt-in intelligence**: OSV.dev lookups, CIRCL CVE details, KEV desktop alerts, firmware updates, and stale apps, all off by default.
-- **Send to agent** and **Copy fix prompt**, both ask-first and only on your click.
+- **Send to agent** and **Copy fix prompt**, both only on your click. **Send to agent** first shows what will launch and waits for you to confirm with **Launch <agent>**.
 - **Read-only.** The scanner never runs `sudo`, never writes to `/etc`, and never changes the firewall.
 
 ## Quick install

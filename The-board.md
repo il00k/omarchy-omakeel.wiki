@@ -27,7 +27,9 @@ The board opens as a compact card (up to 980×680). **Expand** in the header, or
 
 ## Send to agent
 
-**Send to agent** opens your default agent with the finding. The prompt starts by asking the agent to explain the risk and propose the fix, and to ask before changing any file or running any command. It runs only on your click, and the board does not add auto-approve flags. After sending, the board says "Verify by rescanning".
+**Send to agent** opens your default agent with the finding, after you confirm. Since v1.4.2 it takes two clicks. After you click **Send to agent**, the board shows what will happen: "Launches <agent> in an interactive terminal with its own configured tool permissions, apart from a read-only or plan mode OmaKeel can turn on for it. Use Copy fix prompt if you want to review or paste it yourself." Nothing launches until you click **Launch <agent>**, and **Cancel** sends nothing. Where the agent has a read-only or plan-mode flag, OmaKeel passes it. The prompt itself asks the agent to explain the risk and propose the fix, and to ask before changing any file or running any command, but the agent runs with its own configured permissions apart from that flag.
+
+The confirmation belongs to the card it came from. Selecting another finding, a rescan or list change where that finding is gone or its fix prompt changed, or closing the board drops it, so **Launch** can never send a different finding than the one you clicked. After sending, the board says "Verify by rescanning".
 
 ## Copy fix prompt
 

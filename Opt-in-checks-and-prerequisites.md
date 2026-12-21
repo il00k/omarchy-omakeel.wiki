@@ -21,6 +21,8 @@ Settings live in `~/.config/omakeel/config.json`, and `omakeel-scan config` prin
 
 No request carries a key, a token, a home-folder path, or anything beyond package names, versions and CVE ids.
 
+Since v1.4.2, the OSV and CIRCL requests and the CISA KEV fetch all go through the same hardened HTTPS client. Every request uses port 443, and any other port is refused. Every redirect is checked the same way as the first URL (HTTPS, an allowlisted host, port 443, and no user name or password), and at most 5 redirects are followed. One 15 second budget covers the whole request, redirects and body included, so a slow server cannot hold a scan open. OmaKeel does not use `HTTPS_PROXY` or other proxy variables. The KEV client reaches only `www.cisa.gov`, and the OSV and CIRCL client cannot reach it.
+
 ## Prerequisite chooser
 
 Every scan writes `prereqs` to `latest.json`, listing the optional tools the enabled checks rely on. When a missing tool stops a switched-on check, the **Checks** tab shows a prerequisite card with the install command. The command is for copying only; OmaKeel never runs it and never installs anything.

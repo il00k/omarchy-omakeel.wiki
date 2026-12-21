@@ -7,7 +7,9 @@ python3 ~/.config/omarchy/plugins/io.github.il00k.omakeel/bin/omakeel-scan statu
 ```
 
 - **The icon never appears.** It is hidden while nothing is urgent or a warning. Check that a scan ran, that the findings are not only quiet or snoozed, and consider **Always show icon in bar**.
-- **The icon shows "?".** A check could not run (arch-audit missing or failed, or CISA's exploited list not available). Fix the cause and press **Rescan**.
+- **The icon shows "?".** A check could not run (arch-audit missing or failed, or CISA's exploited list not available), or OmaKeel could not read its last scan or run its scanner. Fix the cause and press **Rescan**.
+- **"OmaKeel could not read its last scan".** `latest.json` is over 4 MiB, a symlink, not a regular file, or not a scan file, so the bar and board did not load it. Press **Rescan** to write a new one.
+- **"OmaKeel could not run its scanner to read the last scan".** `omakeel-scan read-latest` did not run or crashed: `python3` is missing, or the plugin's `bin/omakeel-scan` is gone or broken. Install `python3` or reinstall the plugin, then reopen the board.
 - **"The scan failed".** Run the scan in a terminal to see the full error. It usually means `python3` is missing or the state directory is not writable.
 - **"Install arch-audit for package checks".** Run `sudo pacman -Syu --needed arch-audit`, then **Rescan**.
 - **Listening ports are missing.** The port check needs `ss` (`iproute2`).
