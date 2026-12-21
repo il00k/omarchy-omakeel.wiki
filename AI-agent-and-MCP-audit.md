@@ -55,6 +55,6 @@ The board's **MCP servers** tab lists each MCP server once, with every agent tha
 
 ## Fixes
 
-Agent findings show their by-hand fix as text. **Copy fix prompt** builds a prompt for Claude Code, Codex, Gemini, Grok, or T3 Code from the redacted fields only, and **Send to agent** hands the finding to your default agent with an ask-first prompt. See [[The board]].
+Agent findings show their by-hand fix as text. **Copy fix prompt** builds a prompt for Claude Code, Codex, Gemini, Grok, or T3 Code from the redacted fields only, and **Send to agent** hands the finding to your default agent after you confirm what will launch. See [[The board]].
 
 Full details: [docs/agent-audit.md](https://github.com/il00k/omarchy-omakeel/blob/main/docs/agent-audit.md).
