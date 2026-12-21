@@ -1,6 +1,6 @@
 # OmaKeel
 
-**Pages:** [[Home]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
+**Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
 ![OmaKeel preview](https://raw.githubusercontent.com/il00k/omarchy-omakeel/main/preview.png)
 
@@ -36,6 +36,8 @@ It ranks findings by their real blast radius on this machine: whether an exploit
 ```bash
 omarchy plugin add https://github.com/il00k/omarchy-omakeel --enable
 ```
+
+New here? Follow the [[Quick Start]]. For every button, key, and command, see [[Help]].
 
 See [[Installation and removal]] for requirements and optional helpers.
 

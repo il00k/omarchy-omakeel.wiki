@@ -1,6 +1,8 @@
 **OmaKeel v1.4.2**
 
 - [[Home]]
+- [[Quick Start]]
+- [[Help]]
 - [[Installation and removal]]
 - [[Checks and scoring]]
 - [[AI agent and MCP audit]]
