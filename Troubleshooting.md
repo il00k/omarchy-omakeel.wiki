@@ -1,6 +1,6 @@
 # Troubleshooting
 
-**Pages:** [[Home]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
+**Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
 ```bash
 python3 ~/.config/omarchy/plugins/io.github.il00k.omakeel/bin/omakeel-scan status
