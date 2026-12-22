@@ -21,9 +21,24 @@ Each detail pane is split into **Overview**, **Proof & location**, **CVEs**, and
 
 The board opens as a compact card (up to 980×680). **Expand** in the header, or `F11`, fills the screen with a comfortable margin, and **Restore** or `F11` goes back. Drag the grip in the bottom-right corner (bottom-left in a right-to-left language) to draw the board out to any size that fits your screen, from 640×420 up to the screen edges. The board remembers the size you drag it to and whether it was expanded, also after the shell restarts. Double-click the grip to return to the default size and forget the saved one. The size is saved as `board_width`, `board_height`, and `board_expanded` in `~/.config/omakeel/config.json`. A board under 640 px high hides the change since the last scan, the count tiles, and the **System posture** strip.
 
+## Scrolling
+
+Every pane that scrolls uses the same scroll bar: the findings list, the selected finding's detail, the **MCP servers** and **Checks** tabs, the notices, and the Quick Start.
+
+- While a pane has more than fits, its bar stays on, on the right (on the left in a right-to-left language). It hides once the content fits. The bar can be dragged.
+- The pane always keeps room for the bar and a 12 px gutter beside its content, whether the bar shows or not, so text, cards, code blocks, and buttons never run under it and never rewrap when it appears. The gutter moves to the other side with the bar. The detail's rows of buttons and links wrap rather than run into the gutter, on the smallest board and with longer labels.
+- The handle widens and brightens under the pointer and while you drag it, inside a bar of fixed width, so the highlight never moves the content. It follows the keys, the wheel, the touchpad, and a drag alike.
+- The mouse wheel and two-finger touchpad scrolling move it as you would expect: one wheel notch moves the same distance every time, and the touchpad moves as far as your fingers.
+
+Keys scroll the pane you are on, never past either end:
+
+- On the **Findings** tab, `j`, `k`, and the arrows move the list, so `Page Down` and `Page Up` scroll the selected finding's detail by a page and `Shift+Down` and `Shift+Up` by a line. `Page Down`, `Page Up`, `Shift+Down`, and `Shift+Up` also work from the search box. A finding you select opens at the top of its detail.
+- On the **MCP servers** and **Checks** tabs, `j`, `k`, and the arrows scroll the tab by a line, `Shift` with an arrow does too, and `Page Down` and `Page Up` by a page. Each tab opens at its top. Clicking a tab takes the keys from the search box, so they work at once.
+- While the Quick Start is open, the same keys scroll it instead. See below.
+
 ## Quick Start
 
-The **?** button in the header opens a short Quick Start over everything below the title row. The title, the time of the last scan and what changed since the one before, and the **?**, **Expand**, and **Close** buttons stay in view. It has four cards: the levels and the bar icon, moving around and resizing the board, what OmaKeel checks, and what it never does. When it does not fit, for example on a 1366×768 laptop screen, the pane scrolls and a scroll bar stays on its right (on the left in a right-to-left language) for as long as there is more to read. The bar keeps a gutter of 12 px from the text, so neither runs into the other, and the gutter moves to the other side with the bar. The bar can be dragged. Its handle widens and brightens under the pointer and while you drag it, and it follows the keys, the wheel, the touchpad, and a drag alike. The mouse wheel and two-finger touchpad scrolling move it as you would expect: one wheel notch moves the same distance every time, and the touchpad moves as far as your fingers.
+The **?** button in the header opens a short Quick Start over everything below the title row. The title, the time of the last scan and what changed since the one before, and the **?**, **Expand**, and **Close** buttons stay in view. It has four cards: the levels and the bar icon, moving around and resizing the board, what OmaKeel checks, and what it never does. When it does not fit, for example on a 1366×768 laptop screen, the pane scrolls with the board's scroll bar, described in [Scrolling](#scrolling).
 
 - It opens only from **?** and closes with **?**, **Back to the board**, or `Esc`. The first `Esc` closes the Quick Start, and the next one closes the board. Every open of the board starts with it closed.
 - While it is open, every control it covers is disabled, so neither `Tab` nor the pointer reaches the search box, the list, or a button under it, not even as a hover. `j`, `k`, and the arrow keys scroll it by a line and `Page Up` and `Page Down` by a page, never past either end, and never move the findings list under it. `F11` still expands or restores the board.
