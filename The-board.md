@@ -21,6 +21,16 @@ Each detail pane is split into **Overview**, **Proof & location**, **CVEs**, and
 
 The board opens as a compact card (up to 980×680). **Expand** in the header, or `F11`, fills the screen with a comfortable margin, and **Restore** or `F11` goes back. Drag the grip in the bottom-right corner (bottom-left in a right-to-left language) to draw the board out to any size that fits your screen, from 640×420 up to the screen edges. The board remembers the size you drag it to and whether it was expanded, also after the shell restarts. Double-click the grip to return to the default size and forget the saved one. The size is saved as `board_width`, `board_height`, and `board_expanded` in `~/.config/omakeel/config.json`. A board under 640 px high hides the change since the last scan, the count tiles, and the **System posture** strip.
 
+## Quick Start
+
+The **?** button in the header opens a short Quick Start over everything below the title row. The title, the time of the last scan and what changed since the one before, and the **?**, **Expand**, and **Close** buttons stay in view. It has four cards: the levels and the bar icon, moving around and resizing the board, what OmaKeel checks, and what it never does. When it does not fit, for example on a 1366×768 laptop screen, the pane scrolls and a scroll bar stays on its right (on the left in a right-to-left language) for as long as there is more to read. The bar keeps a gutter of 12 px from the text, so neither runs into the other, and the gutter moves to the other side with the bar. The bar can be dragged. Its handle widens and brightens under the pointer and while you drag it, and it follows the keys, the wheel, the touchpad, and a drag alike. The mouse wheel and two-finger touchpad scrolling move it as you would expect: one wheel notch moves the same distance every time, and the touchpad moves as far as your fingers.
+
+- It opens only from **?** and closes with **?**, **Back to the board**, or `Esc`. The first `Esc` closes the Quick Start, and the next one closes the board. Every open of the board starts with it closed.
+- While it is open, every control it covers is disabled, so neither `Tab` nor the pointer reaches the search box, the list, or a button under it, not even as a hover. `j`, `k`, and the arrow keys scroll it by a line and `Page Up` and `Page Down` by a page, never past either end, and never move the findings list under it. `F11` still expands or restores the board.
+- It never changes the board's size or saves anything. The grip stays on top and works while it is open.
+- **Open full Help** opens the fixed [[Help]] page on the GitHub Wiki. The address is fixed in the plugin, and no part of it comes from `latest.json`.
+- It uses the same background, cards, and buttons as the rest of the board, so it keeps the same contrast.
+
 ## Proof and location
 
 **Copy proof** copies the snippet. **Open folder** opens an existing folder, and **Open file** opens only a regular, non-executable text or config file. Programs, libraries, `.desktop` launchers, and anything under `/proc`, `/sys`, or `/dev` are never opened. **Copy path** is always there when a path is listed.

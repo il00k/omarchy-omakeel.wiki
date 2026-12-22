@@ -25,6 +25,7 @@ It ranks findings by their real blast radius on this machine: whether an exploit
 - **Hidden until it matters.** The bar icon appears only for urgent or warning findings, and its count is the number of those.
 - **Never a false all-clear.** When a check could not run, the bar shows a neutral **?** and the card names what was not checked.
 - **Review board.** Count tiles, a **System posture** strip (kernel, reboot, firewall), filter tabs, search, snoozes, and detail cards split into **Overview**, **Proof & location**, **CVEs**, and **Recommended fix**.
+- **Quick Start on the board.** Press **?** in the board header for a short tour: what each level means, how to move around and resize the board, what OmaKeel checks, and what it never does. **Open full Help** opens the [[Help]] page in your browser. `Esc` closes the tour first, then the board.
 - **Verified fixes.** Each package fix is checked against your configured mirror with `checkupdates`.
 - **AI agent and MCP audit**, with a shared **MCP servers** view and a pinned baseline for drift.
 - **Opt-in intelligence**: OSV.dev lookups, CIRCL CVE details, KEV desktop alerts, firmware updates, and stale apps, all off by default.
