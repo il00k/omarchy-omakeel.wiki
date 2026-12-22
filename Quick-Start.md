@@ -91,8 +91,10 @@ python3 ~/.config/omarchy/plugins/io.github.il00k.omakeel/bin/omakeel-scan scan
 
 There is one kind of scan: it runs every check that is switched on. `arch-audit` downloads fresh data each time, which can take up to two minutes on a slow connection. The card and the board update when the scan ends. If the fix worked, the finding is gone from the list.
 
+Not sure whether a finding is a real problem? Some are expected, such as a skill that updated itself or a test server you started. [What to do with each finding](Help#what-to-do-with-each-finding) in [[Help]] explains each kind, and [Pin, snooze, or fix](Help#pin-snooze-or-fix) shows how to accept, quiet, or undo it.
+
 ## Where to go next
 
-- [[Help]]: every view, button, key, and command
+- [[Help]]: how to use OmaKeel day to day, what to do with each finding, and every view, button, key, and command
 - [[Troubleshooting]]: what the messages mean and how to fix them
 - [[Home]]: the wiki front page
