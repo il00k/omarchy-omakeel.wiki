@@ -2,6 +2,8 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
+> **Coming in the next update.** The **Pin this change**, **Dismiss as expected**, and **Restore finding** buttons described here are in [pull request #32](https://github.com/il00k/omarchy-omakeel/pull/32), which is not merged yet. Until it is, accept an AI agent change from a terminal with `omakeel-scan agents-pin`, and acknowledge other findings for 7 or 30 days.
+
 OmaKeel gives every finding one of three levels. Only **Urgent** and **Warning** light the bar. **Quiet** appears on the review board only.
 
 | Level | Colour | Bar | Meaning |
@@ -73,4 +75,4 @@ Quiet hints about what could not be checked. When arch-audit is missing or faile
 
 ## Snoozes
 
-**Acknowledge 7d** or **Acknowledge 30d** on the board hides one finding. A snooze ends early when the finding changes, for example when a fix appears. See [docs/snoozes.md](https://github.com/il00k/omarchy-omakeel/blob/main/docs/snoozes.md).
+**Acknowledge 7d** or **Acknowledge 30d** on the board hides one finding. A snooze ends early when the finding changes, for example when a fix appears. **Dismiss as expected** hides an expected warning with no end date, until it changes or becomes urgent; a key or password in a file and an urgent finding can't be dismissed for good. Dismissed findings have their own **Dismissed** tab and count, and **Restore finding** brings one back. See [docs/snoozes.md](https://github.com/il00k/omarchy-omakeel/blob/main/docs/snoozes.md).

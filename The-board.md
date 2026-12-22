@@ -2,6 +2,8 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
+> **Coming in the next update.** The **Pin this change**, **Dismiss as expected**, and **Restore finding** buttons described here are in [pull request #32](https://github.com/il00k/omarchy-omakeel/pull/32), which is not merged yet. Until it is, accept an AI agent change from a terminal with `omakeel-scan agents-pin`, and acknowledge other findings for 7 or 30 days.
+
 The review board lists every finding, shows the one you pick in detail, and offers the fix. It only reads `latest.json` and runs nothing on its own.
 
 ```bash
@@ -10,12 +12,13 @@ omarchy-shell shell summon io.github.il00k.omakeel '{}'
 
 ## Views
 
-- **Findings**: host, AI agent and opt-in intel findings in one list, with count tiles, a **System posture** strip (kernel, reboot, firewall), filter tabs, search and snoozes.
+- **Findings**: host, AI agent and opt-in intel findings in one list, with count tiles, a **System posture** strip (kernel, reboot, firewall), filter tabs, search, snoozes and dismissals.
 - **MCP servers**: each shared MCP server once, with the agents that use it.
 - **Checks**: each scanner check as a switch, plus prerequisite cards for missing optional tools.
 - **Snoozed**: findings you acknowledged for 7 or 30 days.
+- **Dismissed**: findings you dismissed as expected. Each stays hidden until it changes, and **Restore finding** shows it again. Its row has a hollow ring instead of a filled dot, and the header has a **Dismissed** count tile.
 
-Each detail pane is split into **Overview**, **Proof & location**, **CVEs**, and **Recommended fix**. CVE ids link to the Arch Security Tracker, with an **NVD** link beside them.
+Each detail pane is split into **Overview**, **Proof & location**, **CVEs**, and **Recommended fix**. Below them: **Pin this change** on an AI agent drift, **Dismiss as expected** on other warnings (not on a key or password in a file, and not on an urgent finding; the board says why), and **Acknowledge 7d** / **Acknowledge 30d**. The buttons are off while the scanner runs, and the board says in words what each one did. CVE ids link to the Arch Security Tracker, with an **NVD** link beside them.
 
 ## Board size
 

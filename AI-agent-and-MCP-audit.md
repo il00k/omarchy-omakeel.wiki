@@ -2,6 +2,8 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
+> **Coming in the next update.** The **Pin this change**, **Dismiss as expected**, and **Restore finding** buttons described here are in [pull request #32](https://github.com/il00k/omarchy-omakeel/pull/32), which is not merged yet. Until it is, accept an AI agent change from a terminal with `omakeel-scan agents-pin`, and acknowledge other findings for 7 or 30 days.
+
 OmaKeel checks the AI agent setup in your home folder: settings, credentials, MCP servers, rules and skills. It is offline, static and read-only. It never runs an agent, an MCP server, `npx`, `uvx` or any package from a config, and it never sends anything over the network.
 
 It is switched on by default. `omakeel-scan config --set agents=off` turns it off.
@@ -44,7 +46,11 @@ OmaKeel never stores, prints or shows any part of a secret value. A finding carr
 
 ## Drift and the pin workflow
 
-The first scan records a baseline of hashes for each MCP server entry, skill file, and risky setting per config file, and flags nothing. Later scans flag changed MCP servers/skills (`agent-mcp-drift`, `agent-skill-drift`) and configs that gained a riskier setting (`agent-config-drift`) until you accept them (formatting, key order, renames, and removed risks stay quiet; OmaKeel never edits agent configs):
+The first scan records a baseline of hashes for each MCP server entry, skill file, and risky setting per config file, and flags nothing. Later scans flag changed MCP servers/skills (`agent-mcp-drift`, `agent-skill-drift`) and configs that gained a riskier setting (`agent-config-drift`) until you accept them (formatting, key order, renames, and removed risks stay quiet; OmaKeel never edits agent configs).
+
+To accept one change you reviewed, press **Pin this change** on its card. It pins only that change, exactly as the card showed it, and rescans so the card clears. If the file changed again since, nothing is pinned and the board says so. A drift cannot be dismissed: pinning is how you trust a change.
+
+From a terminal, `omakeel-scan agents-pin --finding '<id>'` pins one drift, and this accepts everything at once, also changes the board does not show:
 
 ```bash
 omakeel-scan agents-pin

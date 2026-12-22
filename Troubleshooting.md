@@ -2,6 +2,8 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
+> **Coming in the next update.** The **Pin this change**, **Dismiss as expected**, and **Restore finding** buttons described here are in [pull request #32](https://github.com/il00k/omarchy-omakeel/pull/32), which is not merged yet. Until it is, accept an AI agent change from a terminal with `omakeel-scan agents-pin`, and acknowledge other findings for 7 or 30 days.
+
 ```bash
 python3 ~/.config/omarchy/plugins/io.github.il00k.omakeel/bin/omakeel-scan status
 ```
@@ -18,7 +20,7 @@ python3 ~/.config/omarchy/plugins/io.github.il00k.omakeel/bin/omakeel-scan statu
 - **The board does not open.** Confirm the plugin is enabled (`omarchy plugin list`) and run `omarchy-shell shell reloadPlugins`.
 - **An update changed nothing.** The board still behaves as before, for example it does not remember its size. The running shell keeps the board it already loaded. Run `omarchy restart shell`.
 - **"Could not verify the fix".** `checkupdates` failed or `pacman-contrib` is not installed.
-- **An MCP server or skill is marked as changed.** If you made the change on purpose, run `omakeel-scan agents-pin`.
+- **An MCP server or skill is marked as changed.** If you made the change on purpose, press **Pin this change** on its card. From a terminal, `omakeel-scan agents-pin` accepts every change at once.
 - **An agent finding says a key is in plain text.** Move the key to an environment variable or a secret store, rotate it, and rescan.
 
 Full guide: [docs/troubleshooting.md](https://github.com/il00k/omarchy-omakeel/blob/main/docs/troubleshooting.md).
@@ -27,4 +29,4 @@ Full guide: [docs/troubleshooting.md](https://github.com/il00k/omarchy-omakeel/b
 
 Open an issue at [github.com/il00k/omarchy-omakeel/issues](https://github.com/il00k/omarchy-omakeel/issues). Include the output of `omakeel-scan status --json` with anything sensitive removed, your Omarchy version, and the exact card or board text.
 
-- **A config "gained a riskier setting".** The first scan records which risky settings each agent and MCP config has. A file that later adds one (such as `bypassPermissions`, an unpinned `npx -y` package, or a new remote MCP host) is flagged until you accept it. Formatting, renames, and removed risks are never flagged. Run `omakeel-scan agents-pin` if you made the change, or remove the setting. OmaKeel never edits the file.
+- **A config "gained a riskier setting".** The first scan records which risky settings each agent and MCP config has. A file that later adds one (such as `bypassPermissions`, an unpinned `npx -y` package, or a new remote MCP host) is flagged until you accept it. Formatting, renames, and removed risks are never flagged. Press **Pin this change** if you made the change, or remove the setting. OmaKeel never edits the file.

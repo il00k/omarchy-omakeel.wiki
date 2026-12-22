@@ -2,6 +2,8 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
+> **Coming in the next update.** The **Pin this change**, **Dismiss as expected**, and **Restore finding** buttons described here are in [pull request #32](https://github.com/il00k/omarchy-omakeel/pull/32), which is not merged yet. Until it is, accept an AI agent change from a terminal with `omakeel-scan agents-pin`, and acknowledge other findings for 7 or 30 days.
+
 This page takes you from install to your first reviewed finding on OmaKeel 1.4.2. For every control, key, and command, see [[Help]].
 
 ## 1. Check the requirements
@@ -91,7 +93,9 @@ python3 ~/.config/omarchy/plugins/io.github.il00k.omakeel/bin/omakeel-scan scan
 
 There is one kind of scan: it runs every check that is switched on. `arch-audit` downloads fresh data each time, which can take up to two minutes on a slow connection. The card and the board update when the scan ends. If the fix worked, the finding is gone from the list.
 
-Not sure whether a finding is a real problem? Some are expected, such as a skill that updated itself or a test server you started. [What to do with each finding](Help#what-to-do-with-each-finding) in [[Help]] explains each kind, and [Pin, snooze, or fix](Help#pin-snooze-or-fix) shows how to accept, quiet, or undo it.
+Not sure whether a finding is a real problem? Some are expected, such as a skill that updated itself or a test server you started. [What to do with each finding](Help#what-to-do-with-each-finding) in [[Help]] explains each kind, and [Pin, dismiss, snooze, or fix](Help#pin-dismiss-snooze-or-fix) shows how to accept, hide, quiet, or undo it.
+
+You can clear an expected finding from the board itself, with no terminal. On an AI agent change you reviewed and trust, press **Pin this change**. On a warning you expect to keep, press **Dismiss as expected**. It comes back by itself if it changes, and **Restore finding** on the **Dismissed** filter brings it back at any time. A key or password in a file, and an urgent finding, cannot be dismissed for good.
 
 ## Where to go next
 
