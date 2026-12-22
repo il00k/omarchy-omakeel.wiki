@@ -2,7 +2,7 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
-This page lists every view, control, key, and command in OmaKeel 1.4.2. If you have just installed it, start with the [[Quick Start]].
+This page lists every view, control, key, and command in OmaKeel as installed from the main branch (1.4.2 and the fixes merged since). If you have just installed it, start with the [[Quick Start]].
 
 ## Open and close the board
 
@@ -117,14 +117,16 @@ On the **MCP servers** and **Checks** tabs, `j`, `k`, and the arrow keys do not 
 | Click outside the peek card | Closes it |
 | Click a finding | Selects it, and moves the keyboard from the search box to the list |
 | Click the dimmed backdrop | Closes the board |
-| Drag the grip in the bottom-right corner | Nothing in 1.4.2. See [Board size](#board-size) |
-| Double-click the grip | Returns an expanded board to the default size |
+| Drag the grip in the bottom-right corner (bottom-left in a right-to-left language) | Resizes the board. See [Board size](#board-size) |
+| Double-click the grip | Returns the board to the default size and forgets the saved size |
 
 ### Board size
 
-The board opens at up to 980×680. Use **Expand** or `F11` to make it larger.
+The board opens at up to 980×680. Use **Expand** or `F11` to make it larger, or drag the grip to any size between 640×420 and the screen edges.
 
-Version 1.4.2 has two known faults here. Dragging the grip does not resize the board, and the board returns to the default size each time you close it. Other pages describe the intended behavior, where the grip resizes the board and the size is kept until the shell reloads.
+The board remembers the size you drag it to, and whether it was expanded, after you close it and after the shell restarts. Double-click the grip to return to the default size and forget the saved one. The size is kept as `board_width`, `board_height`, and `board_expanded` in `~/.config/omakeel/config.json`. See [[The board]].
+
+If an update leaves the board behaving as before, run `omarchy restart shell`. The running shell keeps the board it already loaded.
 
 ## Command line
 
@@ -147,6 +149,7 @@ python3 bin/omakeel-scan snooze exposure:tcp:9000 --days 7 # hide one finding fo
 python3 bin/omakeel-scan unsnooze exposure:tcp:9000        # show it again
 python3 bin/omakeel-scan config                            # show the check switches
 python3 bin/omakeel-scan config --set kernel=off           # switch a check on or off
+python3 bin/omakeel-scan config --set board_width=default  # forget the saved board width
 python3 bin/omakeel-scan agents-pin                        # accept the current MCP servers and skills
 python3 bin/omakeel-scan read-latest                       # print latest.json, for the bar and the board
 python3 bin/omakeel-scan open-check -- /etc/pacman.conf    # print the folder or text file that is safe to open

@@ -44,6 +44,8 @@ See [[Installation and removal]] for requirements and optional helpers.
 ## Source documentation
 
 - [README](https://github.com/il00k/omarchy-omakeel/blob/main/README.md)
+- [Quick Start](https://github.com/il00k/omarchy-omakeel/blob/main/docs/quickstart.md)
+- [Help](https://github.com/il00k/omarchy-omakeel/blob/main/docs/help.md)
 - [Installation](https://github.com/il00k/omarchy-omakeel/blob/main/docs/installation.md)
 - [Scoring rules](https://github.com/il00k/omarchy-omakeel/blob/main/docs/scoring.md)
 - [AI agent and MCP audit](https://github.com/il00k/omarchy-omakeel/blob/main/docs/agent-audit.md)

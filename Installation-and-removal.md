@@ -83,9 +83,12 @@ Remove it with `sudo rm /etc/pacman.d/hooks/omakeel-scan.hook`.
 ## Update and remove
 
 ```bash
-omarchy plugin update io.github.il00k.omakeel
+omarchy plugin update io.github.il00k.omakeel     # update, then
+omarchy restart shell                              # load the new version
 omarchy plugin remove io.github.il00k.omakeel
 ```
+
+Restart the shell after each update. The running shell keeps the board it has already loaded, so the old board stays until the shell restarts.
 
 Removing the plugin leaves your scan data and snoozes in `~/.local/state/omakeel/` and `~/.config/omakeel/`. To clear everything, including caches:
 

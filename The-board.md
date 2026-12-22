@@ -19,7 +19,7 @@ Each detail pane is split into **Overview**, **Proof & location**, **CVEs**, and
 
 ## Board size
 
-The board opens as a compact card (up to 980×680). **Expand** in the header, or `F11`, fills the screen with a comfortable margin, and **Restore** or `F11` goes back. Drag the grip in the bottom-right corner to draw the board out to any size that fits your screen, and double-click the grip to return to the default. The board keeps its size when you close and reopen it, until the shell reloads.
+The board opens as a compact card (up to 980×680). **Expand** in the header, or `F11`, fills the screen with a comfortable margin, and **Restore** or `F11` goes back. Drag the grip in the bottom-right corner (bottom-left in a right-to-left language) to draw the board out to any size that fits your screen, from 640×420 up to the screen edges. The board remembers the size you drag it to and whether it was expanded, also after the shell restarts. Double-click the grip to return to the default size and forget the saved one. The size is saved as `board_width`, `board_height`, and `board_expanded` in `~/.config/omakeel/config.json`. A board under 640 px high hides the change since the last scan, the count tiles, and the **System posture** strip.
 
 ## Proof and location
 

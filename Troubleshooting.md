@@ -16,6 +16,7 @@ python3 ~/.config/omarchy/plugins/io.github.il00k.omakeel/bin/omakeel-scan statu
 - **Docker ports are not reported.** Your user must be able to reach the Docker daemon.
 - **The kernel reboot finding stays after a reboot.** Compare `uname -r` with `ls /usr/lib/modules`, then press **Rescan**.
 - **The board does not open.** Confirm the plugin is enabled (`omarchy plugin list`) and run `omarchy-shell shell reloadPlugins`.
+- **An update changed nothing.** The board still behaves as before, for example it does not remember its size. The running shell keeps the board it already loaded. Run `omarchy restart shell`.
 - **"Could not verify the fix".** `checkupdates` failed or `pacman-contrib` is not installed.
 - **An MCP server or skill is marked as changed.** If you made the change on purpose, run `omakeel-scan agents-pin`.
 - **An agent finding says a key is in plain text.** Move the key to an environment variable or a secret store, rotate it, and rescan.
