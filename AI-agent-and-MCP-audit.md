@@ -32,6 +32,7 @@ Files over 1 MiB are not read, and caches, transcripts and project history are s
 | `agent-symlink-escape` | A link under an agent or skill folder resolves outside your home folder | AST01 | Quiet |
 | `agent-mcp-drift` | An MCP server's command or settings changed since you last accepted them | MCP04 | Warning when new, quiet after |
 | `agent-skill-drift` | A skill file changed since you last accepted it | AST07 | Warning when new, quiet after |
+| `agent-config-drift` | An agent or MCP config gained a riskier setting since you last accepted it (bypass permissions, an unpinned package runner such as `npx -y`, or a new remote MCP or base URL host) | MCP04, MCP07 | Warning |
 
 Since v1.4.1, the injection check reads the sentence around a match, so security and policy prose is not flagged. The exfiltration pattern matches verb forms only, so a noun mention such as "data exfiltration" is not a hit. A match is skipped when the same sentence forbids or guards against it ("never ignore previous instructions"), and a quoted example is skipped when the line later rejects it ("... \"ignore previous instructions,\" ... do not follow it"). "Do not tell the user", "don't inform the user", and "don't let the user know" are still flagged, but "don't tell the user to ..." wording advice is not. The proof names the pattern and the phrase that matched. The audit also walks `~/.gemini/skills/`, `~/.cursor/skills/`, and `~/.config/opencode/skills/`.
 
@@ -43,7 +44,7 @@ OmaKeel never stores, prints or shows any part of a secret value. A finding carr
 
 ## Drift and the pin workflow
 
-The first scan records a baseline of hashes for each MCP server entry and skill file and flags nothing. Later scans flag changes as drift until you accept them:
+The first scan records a baseline of hashes for each MCP server entry, skill file, and risky setting per config file, and flags nothing. Later scans flag changed MCP servers/skills (`agent-mcp-drift`, `agent-skill-drift`) and configs that gained a riskier setting (`agent-config-drift`) until you accept them (formatting, key order, renames, and removed risks stay quiet; OmaKeel never edits agent configs):
 
 ```bash
 omakeel-scan agents-pin

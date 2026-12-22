@@ -26,3 +26,5 @@ Full guide: [docs/troubleshooting.md](https://github.com/il00k/omarchy-omakeel/b
 ## Report a problem
 
 Open an issue at [github.com/il00k/omarchy-omakeel/issues](https://github.com/il00k/omarchy-omakeel/issues). Include the output of `omakeel-scan status --json` with anything sensitive removed, your Omarchy version, and the exact card or board text.
+
+- **A config "gained a riskier setting".** The first scan records which risky settings each agent and MCP config has. A file that later adds one (such as `bypassPermissions`, an unpinned `npx -y` package, or a new remote MCP host) is flagged until you accept it. Formatting, renames, and removed risks are never flagged. Run `omakeel-scan agents-pin` if you made the change, or remove the setting. OmaKeel never edits the file.
