@@ -18,7 +18,7 @@ omarchy-shell shell summon io.github.il00k.omakeel '{}'
 - **Snoozed**: findings you acknowledged for 7 or 30 days.
 - **Dismissed**: findings you dismissed as expected. Each stays hidden until it changes, and **Restore finding** shows it again. Its row has a hollow ring instead of a filled dot, and the header has a **Dismissed** count tile.
 
-Each detail pane is split into **Overview**, **Proof & location**, **CVEs**, and **Recommended fix**. Below them: **Pin this change** on an AI agent drift, **Dismiss as expected** on other warnings (not on a key or password in a file, and not on an urgent finding; the board says why), and **Acknowledge 7d** / **Acknowledge 30d**. The buttons are off while the scanner runs, and the board says in words what each one did. CVE ids link to the Arch Security Tracker, with an **NVD** link beside them.
+Each detail pane is split into **Overview**, **Proof & location**, **CVEs**, and **Recommended fix**. Below them: **Pin this change** on an AI agent drift, **Dismiss as expected** on other warnings and quiet findings (not on a key or password in a file, and not on an urgent finding; the board says why), and **Acknowledge 7d** / **Acknowledge 30d**. The buttons are off while the scanner runs, and the board says in words what each one did. **Dismiss as expected** checks the finding again first, and shows it as dismissed only if it has not changed since the last scan. CVE ids link to the Arch Security Tracker, with an **NVD** link beside them.
 
 ## Board size
 
