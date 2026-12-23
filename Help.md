@@ -2,8 +2,6 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
-> **Coming in the next update.** The Docker posture check described here (**Docker containers and images** and **Newer Docker images online**) is in [pull request #36](https://github.com/il00k/omarchy-omakeel/pull/36), which is not merged yet. Until it is, OmaKeel does not show these Docker findings or switches.
-
 This page lists every view, control, key, and command in OmaKeel as installed from the main branch (1.4.2 and the fixes merged since). If you have just installed it, start with the [[Quick Start]]. To learn what to do with a finding, read [How to use OmaKeel day to day](#how-to-use-omakeel-day-to-day), [What to do with each finding](#what-to-do-with-each-finding), and [Pin, dismiss, snooze, or fix](#pin-dismiss-snooze-or-fix).
 
 ## How to use OmaKeel day to day
