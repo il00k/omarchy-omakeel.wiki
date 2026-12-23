@@ -80,6 +80,7 @@ From the `docker` check, on by default. It reads your running containers and you
 
 - An old image alone is for your awareness. Past a year it very likely misses security fixes, so it becomes a **Warning**. No Docker finding is ever **Urgent**: OmaKeel does not scan images for CVEs, and never says an image is vulnerable, only how old it is.
 - An image built with a placeholder date (such as 1970-01-01) is never called old.
+- A copy counts as newer only when it was built later than the one the container runs. If the image's name now points at a different image that is older, or has no real date, OmaKeel never calls it newer and offers no command, because starting the container again could switch it to that other image.
 - Docker not installed, or not running, adds nothing.
 - Image findings can be dismissed as expected. They come back when the container gets another image, a newer copy is downloaded, or the image passes a year.
 
