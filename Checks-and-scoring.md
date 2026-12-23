@@ -101,7 +101,7 @@ From one opt-in switch, off by default, which needs the Docker check on. Trivy r
 | Full control of your computer (privileged) | A running container is privileged | **Warning** |
 | Can control Docker | Docker's control socket (`docker.sock`), or a folder that holds it, is shared into a running container | **Warning** |
 | Shares your computer's network (host networking) | A running container uses host networking | **Quiet** |
-| Trivy not installed, older data, could not check an image, images waiting, some running containers not read | A part of the scan could not run | **Quiet**. All but older data are gaps: the bar shows **?** instead of all clear while one shows |
+| Trivy not installed, older data, could not check an image, images waiting or past the 40 OmaKeel reads, some running containers not read, CISA's exploited list missing (with Host CVEs off) | A part of the scan could not run | **Quiet**. All but older data are gaps: the bar shows **?** instead of all clear while one shows |
 
 - One card per image lists every CVE with its package and the version that fixes it. Its id includes the image id, so the same CVE in two images is two cards.
 - Each image is read at most once a day, one at a time, and a scan stops after about 6 minutes; the rest wait for the next scan. Trivy's list (about 50 to 80 MB) is downloaded at most once a day.
