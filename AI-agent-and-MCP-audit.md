@@ -2,8 +2,6 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
-> **Coming in the next update.** The **Pin this change**, **Dismiss as expected**, and **Restore finding** buttons described here are in [pull request #32](https://github.com/il00k/omarchy-omakeel/pull/32), which is not merged yet. Until it is, accept an AI agent change from a terminal with `omakeel-scan agents-pin`, and acknowledge other findings for 7 or 30 days.
-
 OmaKeel checks the AI agent setup in your home folder: settings, credentials, MCP servers, rules and skills. It is offline, static and read-only. It never runs an agent, an MCP server, `npx`, `uvx` or any package from a config, and it never sends anything over the network.
 
 It is switched on by default. `omakeel-scan config --set agents=off` turns it off.

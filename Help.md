@@ -2,8 +2,6 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
-> **Coming in the next update.** The **Pin this change**, **Dismiss as expected**, and **Restore finding** buttons described here are in [pull request #32](https://github.com/il00k/omarchy-omakeel/pull/32), which is not merged yet. Until it is, accept an AI agent change from a terminal with `omakeel-scan agents-pin`, and acknowledge other findings for 7 or 30 days.
-
 This page lists every view, control, key, and command in OmaKeel as installed from the main branch (1.4.2 and the fixes merged since). If you have just installed it, start with the [[Quick Start]]. To learn what to do with a finding, read [How to use OmaKeel day to day](#how-to-use-omakeel-day-to-day), [What to do with each finding](#what-to-do-with-each-finding), and [Pin, dismiss, snooze, or fix](#pin-dismiss-snooze-or-fix).
 
 ## How to use OmaKeel day to day
