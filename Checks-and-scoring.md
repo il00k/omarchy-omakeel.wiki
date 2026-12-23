@@ -10,7 +10,7 @@ OmaKeel gives every finding one of three levels. Only **Urgent** and **Warning**
 | Warning | amber | shown | Act soon. A fix is ready, or a protection is off. |
 | Quiet | none | board only | Recorded for your awareness. |
 
-The scanner's switches are `host_cves`, `kernel`, `exposure`, `agents` and `docker` (on by default), `runtimes` and `kernel_cves` (on by default, (coming in v1.6.0, [PR #43](https://github.com/il00k/omarchy-omakeel/pull/43))), plus the six opt-in checks on [[Opt-in checks and prerequisites]].
+The scanner's switches are `host_cves`, `kernel`, `exposure`, `agents` and `docker` (on by default), `runtimes` and `kernel_cves` (on by default, (coming in v1.5.0, [PR #43](https://github.com/il00k/omarchy-omakeel/pull/43))), plus the six opt-in checks on [[Opt-in checks and prerequisites]].
 
 ## Vulnerable packages (`cve-package`)
 
@@ -109,7 +109,7 @@ From one opt-in switch, off by default, which needs the Docker check on. Trivy r
 
 ## Developer tools (`runtime-cve`)
 
-> **Coming in a later update (v1.6.0).** The developer tools and kernel checks described here are in [pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43), which is not merged yet. Until it ships, OmaKeel does not show these switches, cards or findings.
+> **Coming in v1.5.0.** The developer tools and kernel checks described here are in [pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43), which is not merged yet. Until it ships, OmaKeel does not show these switches, cards or findings.
 
 From the **Developer tools** check (`runtimes`), on by default. It finds Node.js, pnpm, Bun, Python, Go, Deno and Ruby installed outside pacman, by mise, nvm, asdf, pyenv or by hand, and checks each exact version against a public security list: the Node.js security list for Node.js, and OSV for Go and pnpm. Python, Bun, Deno and Ruby are listed on the **Machine scan** card but not checked yet. A tool pacman installed is left to the Arch advisory check, so nothing is reported twice.
 
@@ -127,7 +127,7 @@ For example, Node.js 26.13.1 and 26.15.0 are flagged for a Critical flaw fixed i
 
 ## Kernel security fixes (`kernel-cve`)
 
-> **Coming in a later update (v1.6.0).** The developer tools and kernel checks described here are in [pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43), which is not merged yet. Until it ships, OmaKeel does not show these switches, cards or findings.
+> **Coming in v1.5.0.** The developer tools and kernel checks described here are in [pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43), which is not merged yet. Until it ships, OmaKeel does not show these switches, cards or findings.
 
 From the **Kernel security fixes** check (`kernel_cves`), on by default. It reads the kernel you are running (`7.3.10-4-omarchy` is Linux 7.3.10), asks OSV which known flaws affect that exact version, and checks each flaw's version ranges itself, so serious kernel flaws show before the Arch tracker lists them. A flaw the Arch check already lists is left to it. Each finding says whether this computer is exposed right now, in words and with its own shape:
 

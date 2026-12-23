@@ -122,7 +122,7 @@ A **CVE** is a security hole that has been published, with an id such as `CVE-20
 
 ### Developer tools (Node.js, Python, Go and more)
 
-> **Coming in a later update (v1.6.0).** The developer tools and kernel checks described here are in [pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43), which is not merged yet. Until it ships, OmaKeel does not show these switches, cards or findings.
+> **Coming in v1.5.0.** The developer tools and kernel checks described here are in [pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43), which is not merged yet. Until it ships, OmaKeel does not show these switches, cards or findings.
 
 A developer tool is a program such as Node.js, Python or Go that runs code you or your projects write. Tools installed with pacman are checked by the Arch advisory check. This check covers the ones pacman does not know about: tools installed by mise, nvm, asdf or pyenv, or by hand.
 
@@ -135,7 +135,7 @@ A developer tool is a program such as Node.js, Python or Go that runs code you o
 
 ### Kernel security fixes
 
-> **Coming in a later update (v1.6.0).** The developer tools and kernel checks described here are in [pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43), which is not merged yet. Until it ships, OmaKeel does not show these switches, cards or findings.
+> **Coming in v1.5.0.** The developer tools and kernel checks described here are in [pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43), which is not merged yet. Until it ships, OmaKeel does not show these switches, cards or findings.
 
 The kernel is the core of Linux. OmaKeel asks a public list (OSV) which known flaws affect the exact kernel you run.
 
@@ -309,8 +309,8 @@ Each check has an **On** or **Off** switch and a hint that says what it reads or
 | **Firmware updates (fwupd)** | `firmware` | Off |
 | **Stale apps** | `stale_apps` | Off |
 | **Newer Docker images online** | `docker_updates` | Off |
-| **Developer tools (Node.js, Python, Go and more)** (coming in v1.6.0, [PR #43](https://github.com/il00k/omarchy-omakeel/pull/43)) | `runtimes` | On |
-| **Kernel security fixes** (coming in v1.6.0, [PR #43](https://github.com/il00k/omarchy-omakeel/pull/43)) | `kernel_cves` | On |
+| **Developer tools (Node.js, Python, Go and more)** (coming in v1.5.0, [PR #43](https://github.com/il00k/omarchy-omakeel/pull/43)) | `runtimes` | On |
+| **Kernel security fixes** (coming in v1.5.0, [PR #43](https://github.com/il00k/omarchy-omakeel/pull/43)) | `kernel_cves` | On |
 | **Deep Docker security scan** (in review, coming in v1.5.0, [PR #41](https://github.com/il00k/omarchy-omakeel/pull/41)) | `docker_deep` | Off |
 
 When a switched-on check needs a tool that is not installed, the tab also shows **Install a tool to enable a check**. **Copy command** copies the install command. OmaKeel never runs it. See [[Opt-in intelligence|Opt-in checks and prerequisites]] for what each opt-in check sends.

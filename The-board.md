@@ -20,7 +20,7 @@ Each detail pane is split into **Overview**, **Proof & location**, **CVEs**, and
 
 ## Machine scan
 
-> **Coming in a later update (v1.6.0).** The developer tools and kernel checks described here are in [pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43), which is not merged yet. Until it ships, OmaKeel does not show these switches, cards or findings.
+> **Coming in v1.5.0.** The developer tools and kernel checks described here are in [pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43), which is not merged yet. Until it ships, OmaKeel does not show these switches, cards or findings.
 
 The **System posture** strip has a fourth item, **Machine scan**, with a short summary such as "4 dev tools, kernel 7.3.10", or "Lists not reached" when nothing could be checked. On the **Checks** tab, the **Developer tools** and **Kernel security fixes** switches (both on by default) are followed by a **Machine scan** card: "Checked 4 developer tools and your running kernel (7.3.10) on …", one line per tool, a line for the kernel, "Reboot needed to finish a kernel update" when a newer kernel waits, and "Using saved results from …" when the lists could not be reached. So a clean machine still shows it was scanned. A kernel flaw's card and row name its exposure with a shape of its own, never a level's: ■ **Active exposure**, □ **Not exposed right now (module not loaded)**, ▣ **Fix installed, reboot needed**, ? **Exposure unknown**. A CVE from an upstream list opens NVD.
 
