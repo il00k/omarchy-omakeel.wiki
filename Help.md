@@ -145,7 +145,7 @@ A developer tool is a program such as Node.js, Python or Go that runs code you o
 
 > **Coming in v1.5.0.** The developer tools and kernel checks described here are in [pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43), which is not merged yet. Until it ships, OmaKeel does not show these switches, cards or findings.
 
-The kernel is the core of Linux. OmaKeel asks a public list (OSV) which known flaws affect the exact kernel you run. The first scan of a day can take up to about a minute longer while OSV answers for the kernel; the answer is saved for 24 hours, so later scans that day are quick.
+The kernel is the core of Linux. OmaKeel asks a public list (OSV) which known flaws affect the exact kernel you run. The first scan of a day can take up to about a minute longer while the kernel lookup answers; the answer is saved for 24 hours, so later scans that day are quick.
 
 - **"Your Linux kernel (7.3.10) has a known security flaw: CVE-…"**, with whether this computer is exposed right now:
   - **■ Active exposure** (Urgent): the part of Linux the flaw is in is loaded. Run `omarchy update`, then restart, as soon as Arch ships a kernel with the fix.
