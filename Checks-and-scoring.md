@@ -12,7 +12,7 @@ OmaKeel gives every finding one of three levels. Only **Urgent** and **Warning**
 | Warning | amber | shown | Act soon. A fix is ready, or a protection is off. |
 | Quiet | none | board only | Recorded for your awareness. |
 
-The scanner's switches are `host_cves`, `kernel`, `exposure`, `agents` and `docker` (on by default), `runtimes` and `kernel_cves` (on by default,), plus the six opt-in checks on [[Opt-in checks and prerequisites]].
+The scanner's switches are `host_cves`, `kernel`, `exposure`, `agents` and `docker` (on by default), `runtimes` and `kernel_cves` (on by default,), plus the seven opt-in checks on [[Opt-in checks and prerequisites]].
 
 ## Vulnerable packages (`cve-package`)
 
