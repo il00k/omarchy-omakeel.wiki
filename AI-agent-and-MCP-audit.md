@@ -2,6 +2,8 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
+> **Coming in the next update.** The note on what the rescan after `agents-pin --finding` can write is part of [pull request #34](https://github.com/il00k/omarchy-omakeel/pull/34), which is not merged yet. It only describes OmaKeel more exactly. The behavior is the same today.
+
 OmaKeel checks the AI agent setup in your home folder: settings, credentials, MCP servers, rules and skills. It is offline, static and read-only. It never runs an agent, an MCP server, `npx`, `uvx` or any package from a config, and it never sends anything over the network.
 
 It is switched on by default. `omakeel-scan config --set agents=off` turns it off.
@@ -54,7 +56,7 @@ From a terminal, `omakeel-scan agents-pin --finding '<id>'` pins one drift, and 
 omakeel-scan agents-pin
 ```
 
-`agents-pin --finding` rescans after it pins (exit 0) or finds the drift changed (exit 5). When it refuses, with exit 2 (not a drift) or 4 (a server set up more than once), it writes nothing and does not rescan. `agents-pin` alone writes only OmaKeel's baseline file and does not rescan.
+`agents-pin --finding` rescans after it pins (exit 0) or finds the drift changed (exit 5). That rescan is a full scan. It writes `latest.json` and `previous.json`, and `snoozes.json` when the snoozes it keeps change. It can also write `agents-baseline.json` again when it finds a server or skill the baseline does not know yet, also after exit 5, where nothing was pinned. Like any scan, it can refresh `~/.cache/omakeel/kev.json` when that cache is over 24 hours old and the package check is on. With the opt-in checks on, it can refresh `osv.json` and `circl.json` in `~/.cache/omakeel/` and write `notified.json` for KEV alerts. When it refuses, with exit 2 (not a drift) or 4 (a server set up more than once), it writes nothing and does not rescan. `agents-pin` alone writes only OmaKeel's baseline file and does not rescan.
 
 ## A server set up more than once in one file
 

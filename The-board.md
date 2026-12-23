@@ -2,6 +2,8 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
+> **Coming in the next update.** The **Display** options (Colorblind-safe and High contrast colors, status shapes, Large text, Strong borders, keyboard focus rings) and the **Always show icon in bar** switch described here are in [pull request #34](https://github.com/il00k/omarchy-omakeel/pull/34), which is not merged yet. Until it is, keep the bar icon visible from a terminal with `omarchy bar set io.github.il00k.omakeel alwaysShow true --json`.
+
 The review board lists every finding, shows the one you pick in detail, and offers the fix. It only reads `latest.json` and runs nothing on its own.
 
 ```bash
@@ -61,8 +63,33 @@ The confirmation belongs to the card it came from. Selecting another finding, a 
 
 **Copy fix prompt** puts a Markdown prompt on the clipboard for T3 Code, Claude Code, Codex, Gemini, or Grok. The proof snippet is never copied.
 
+## Display and accessibility
+
+The **Display** card at the end of the **Checks** tab sets how the board and the bar card look. Each choice is saved as soon as you click it, with no rescan, and the chosen button starts with ✓. The defaults keep the usual look.
+
+| Row | Choices | What it does |
+| --- | --- | --- |
+| **Colors** | **Theme default**, **Colorblind-safe**, **High contrast** | **Colorblind-safe** uses blue for all clear, amber for warnings, and vermilion-magenta for urgent, with no green and no red-against-green pair. **High contrast** uses brighter versions and pure white or black text. Both add a shape to every status. |
+| **Text size** | **Normal**, **Large** | **Large** makes the board's and the card's text a quarter bigger. |
+| **Borders** | **Normal**, **Strong** | **Strong** draws solid 2 px borders around tiles, cards, badges, chips and notices. |
+| **Bar icon** | **Always show**, **Hide when clear** | The **Always show icon in bar** setting, also on the bar card as an **On** or **Off** button. It changes only OmaKeel's own `alwaysShow`, through `omarchy bar set`. |
+
+| Status | Shape |
+| --- | --- |
+| Urgent | ▲ |
+| Warning | ◆ |
+| Quiet, and snoozed | ● |
+| All clear | ✓ |
+| Dismissed | ○ |
+| Not checked | ? |
+| Scanning | … |
+
+`Tab` and `Shift+Tab` move through every button, link, OWASP chip, the fix command box and the grip, with a 2 px ring around the focused one. `Enter` or `Space` presses it. A pointer click hides the ring again. Nothing flashes, pulses or spins.
+
+From a terminal: `omakeel-scan config --set palette=colorblind` (or `contrast`, `theme`), `text_size=large`, `borders=strong`, or `=default` to go back.
+
 ## Theme contrast
 
-The board's text meets WCAG 2.x 4.5:1 contrast on the stock Omarchy palettes the tests cover: Catppuccin Mocha, Catppuccin Latte, Rose Pine Dawn, and Matte Black.
+The board's text meets WCAG 2.x 4.5:1 contrast on the stock Omarchy palettes the tests cover: Catppuccin Mocha, Catppuccin Latte, Rose Pine Dawn, and Matte Black. The Colorblind-safe and High contrast palettes are also tested on every installed theme. Each status colour clears 3:1, text clears 4.5:1, and blue, amber and vermilion-magenta stay apart under simulated red-green and blue-yellow colorblindness.
 
 Full details: [docs/board.md](https://github.com/il00k/omarchy-omakeel/blob/main/docs/board.md).

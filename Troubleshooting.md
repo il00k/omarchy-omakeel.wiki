@@ -2,11 +2,13 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
+> **Coming in the next update.** The **Display** options (Colorblind-safe and High contrast colors, status shapes, Large text, Strong borders, keyboard focus rings) and the **Always show icon in bar** switch described here are in [pull request #34](https://github.com/il00k/omarchy-omakeel/pull/34), which is not merged yet. Until it is, keep the bar icon visible from a terminal with `omarchy bar set io.github.il00k.omakeel alwaysShow true --json`.
+
 ```bash
 python3 ~/.config/omarchy/plugins/io.github.il00k.omakeel/bin/omakeel-scan status
 ```
 
-- **The icon never appears.** It is hidden while nothing is urgent or a warning. Check that a scan ran, that the findings are not only quiet or snoozed, and consider **Always show icon in bar**.
+- **The icon never appears.** It is hidden while nothing is urgent or a warning. Check that a scan ran, that the findings are not only quiet or snoozed, and consider **Always show icon in bar**, on the bar card or under **Checks** > **Display** > **Bar icon** on the board.
 - **The icon shows "?".** A check could not run (arch-audit missing or failed, or CISA's exploited list not available), or OmaKeel could not read its last scan or run its scanner. Fix the cause and press **Rescan**.
 - **"OmaKeel could not read its last scan".** `latest.json` is over 4 MiB, a symlink, not a regular file, or not a scan file, so the bar and board did not load it. Press **Rescan** to write a new one.
 - **"OmaKeel could not run its scanner to read the last scan".** `omakeel-scan read-latest` did not run or crashed: `python3` is missing, or the plugin's `bin/omakeel-scan` is gone or broken. Install `python3` or reinstall the plugin, then reopen the board.
@@ -19,6 +21,8 @@ python3 ~/.config/omarchy/plugins/io.github.il00k.omakeel/bin/omakeel-scan statu
 - **An update changed nothing.** The board still behaves as before, for example it does not remember its size. The running shell keeps the board it already loaded. Run `omarchy restart shell`.
 - **"Could not verify the fix".** `checkupdates` failed or `pacman-contrib` is not installed.
 - **An MCP server or skill is marked as changed.** If you made the change on purpose, press **Pin this change** on its card. From a terminal, `omakeel-scan agents-pin` accepts every change at once. If one file sets up the same MCP server more than once, for example under both `mcpServers` and `mcp`, its card has no **Pin this change**, and `agents-pin --finding` refuses it with exit code 4: remove or rename the copy you do not use, then pin the one you keep.
+- **"The bar icon setting was not changed".** OmaKeel is not on the bar, so `omarchy bar set` failed. Run `omarchy bar put io.github.il00k.omakeel`, then try again.
+- **The colours or shapes did not change.** The **Display** choices need one scan to have run. Run `omakeel-scan config` to see what is saved. Shapes appear only with **Colorblind-safe** or **High contrast**.
 - **An agent finding says a key is in plain text.** Move the key to an environment variable or a secret store, rotate it, and rescan.
 
 Full guide: [docs/troubleshooting.md](https://github.com/il00k/omarchy-omakeel/blob/main/docs/troubleshooting.md).
