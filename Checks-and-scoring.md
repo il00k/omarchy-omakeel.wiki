@@ -95,17 +95,17 @@ From one opt-in switch, off by default, which needs the Docker check on. Trivy r
 | --- | --- | --- |
 | Known security holes in an image | A High or Critical CVE on CISA's exploited list (KEV), in an image a running container uses | **Urgent** |
 | Known security holes in an image | A KEV CVE in an image no container runs, or a CVE with a fix in a running container's image | **Warning** |
-| Known security holes in an image | Any other High or Critical CVE | **Quiet** |
+| Known security holes in an image | Any other High or Critical CVE: no fix yet, or no container runs the image, and none on the KEV list | **Quiet** |
 | Files that look like passwords or keys | Trivy found a key-shaped file in the image. Only its path and kind are shown, never the key | **Warning** |
 | Built to run as root, or other risky build settings | From the image's own settings | **Quiet** |
 | Full control of your computer (privileged) | A running container is privileged | **Warning** |
 | Can control Docker | Docker's control socket (`docker.sock`), or a folder that holds it, is shared into a running container | **Warning** |
 | Shares your computer's network (host networking) | A running container uses host networking | **Quiet** |
-| Trivy not installed, older data, could not check an image, images waiting | A part of the scan could not run | **Quiet** |
+| Trivy not installed, older data, could not check an image, images waiting, some running containers not read | A part of the scan could not run | **Quiet**. All but older data are gaps: the bar shows **?** instead of all clear while one shows |
 
 - One card per image lists every CVE with its package and the version that fixes it. Its id includes the image id, so the same CVE in two images is two cards.
 - Each image is read at most once a day, one at a time, and a scan stops after about 6 minutes; the rest wait for the next scan. Trivy's list (about 50 to 80 MB) is downloaded at most once a day.
-- An image that could not be read, or is still waiting, is never an all clear, and keeps its earlier snoozes.
+- An image that could not be read, or is still waiting, is never an all clear: its cards are never counted as resolved, it keeps its earlier snoozes, and the bar shows **?**.
 - A running container whose settings cannot be read (for example more than 200 mounts) is left out on its own, and the board says not every container was checked instead of showing all clear.
 - The image and container cards can be dismissed as expected, for example a harmless test key inside a public image, except a KEV hole in a running container, which is Urgent. The "could not run" notices (Trivy not installed, older data, could not check an image, images waiting) cannot be dismissed for good, like every check that cannot run.
 - Full details: [docs/scoring.md](https://github.com/il00k/omarchy-omakeel/blob/feat/docker-deep-security-scan/docs/scoring.md#deep-docker-security-scan-docker_deep) on the PR branch.
