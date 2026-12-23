@@ -4,7 +4,7 @@
 
 > **Coming in v1.5.0.** The **Developer tools** and **Kernel security fixes** checks on this page are in [pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43), which is not merged yet. Until it ships, OmaKeel does not show these switches, cards or findings.
 
-Six checks add outside data or extra local reads, and each one is **off by default**. A switch that is off sends nothing, runs nothing and proves nothing. The CISA exploited list (KEV) is not one of these switches; it has been part of the default scan since 1.0.
+Seven checks add outside data or extra local reads (the Deep Docker security scan is in review, coming in v1.5.0), and each one is **off by default**. A switch that is off sends nothing, runs nothing and proves nothing. The CISA exploited list (KEV) is not one of these switches; it has been part of the default scan since 1.0.
 
 ```bash
 omakeel-scan config --set osv=on

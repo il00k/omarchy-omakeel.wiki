@@ -104,7 +104,7 @@ From one opt-in switch, off by default, which needs the Docker check on. Trivy r
 - One card per image lists every CVE with its package and the version that fixes it. Its id includes the image id, so the same CVE in two images is two cards.
 - Each image is read at most once a day, one at a time, and a scan stops after about 6 minutes; the rest wait for the next scan. Trivy's list (about 50 to 80 MB) is downloaded at most once a day.
 - An image that could not be read, or is still waiting, is never an all clear, and keeps its earlier snoozes.
-- Everything but a KEV hole in a running container can be dismissed as expected, for example a harmless test key inside a public image.
+- The image and container cards can be dismissed as expected, for example a harmless test key inside a public image, except a KEV hole in a running container, which is Urgent. The "could not run" notices (Trivy not installed, older data, could not check an image, images waiting) cannot be dismissed for good, like every check that cannot run.
 - Full details: [docs/scoring.md](https://github.com/il00k/omarchy-omakeel/blob/feat/docker-deep-security-scan/docs/scoring.md#deep-docker-security-scan-docker_deep) on the PR branch.
 
 ## Developer tools (`runtime-cve`)

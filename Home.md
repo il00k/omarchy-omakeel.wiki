@@ -20,8 +20,8 @@ These pages describe the main branch. The status shapes, the **Display** options
 
 | Level | Bar | Examples |
 | --- | --- | --- |
-| **Urgent** ▲ | shown | A CVE on CISA's exploited list, a vulnerable package in use by a running program, a kernel waiting for reboot, a Docker or local service on every interface that the firewall does not block, an AI agent base URL that sends requests to an unknown host |
-| **Warning** ◆ | shown | A high-severity CVE with a pacman fix ready, the firewall (ufw) off or missing, a new port that the firewall blocks, a plaintext key or risky flag in an agent setting, a hidden or injected instruction in an agent file, a running Docker container on an image built over a year ago |
+| **Urgent** ▲ | shown | A CVE on CISA's exploited list, a vulnerable package in use by a running program, a kernel waiting for reboot, a Docker or local service on every interface that the firewall does not block, an AI agent base URL that sends requests to an unknown host, and with the opt-in deep Docker scan (in review, coming in v1.5.0) a CVE on that list in a running container's image |
+| **Warning** ◆ | shown | A high-severity CVE with a pacman fix ready, the firewall (ufw) off or missing, a new port that the firewall blocks, a plaintext key or risky flag in an agent setting, a hidden or injected instruction in an agent file, a running Docker container on an image built over a year ago, and with the opt-in deep Docker scan a privileged container, Docker's socket shared into a container, a file in an image that looks like a key, or a fixable CVE in a running container's image |
 | **Quiet** ● | board only | Unfixed or low/medium CVEs, known ports the firewall blocks, tool hints such as arch-audit not installed, symlinks that leave your home folder, a Docker container on an image over six months old or older than one already downloaded, unused Docker images filling the disk |
 
 Each level has its own shape on the bar, the card and the board, so it never depends on telling red from green. For colours made for colorblind eyes, choose **Checks** > **Display** > **Colors** > **Colorblind-safe** on the board.
