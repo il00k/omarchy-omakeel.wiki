@@ -2,7 +2,7 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
-> **Coming in the next update.** The **Display** options (Colorblind-safe and High contrast colors, status shapes, Large text, Strong borders, keyboard focus rings) and the **Always show icon in bar** switch described here are in [pull request #34](https://github.com/il00k/omarchy-omakeel/pull/34), which is not merged yet. Until it is, keep the bar icon visible from a terminal with `omarchy bar set io.github.il00k.omakeel alwaysShow true --json`.
+> **Coming in the next update.** The status shapes in every palette and the **Display** options (Colorblind-safe and High contrast colors, Large text, Strong borders, keyboard focus rings) and the **Always show icon in bar** switch described here are in [pull request #34](https://github.com/il00k/omarchy-omakeel/pull/34), which is not merged yet. Until it is, keep the bar icon visible from a terminal with `omarchy bar set io.github.il00k.omakeel alwaysShow true --json`.
 
 This page lists every view, control, key, and command in OmaKeel as installed from the main branch (1.4.2 and the fixes merged since). If you have just installed it, start with the [[Quick Start]]. To learn what to do with a finding, read [How to use OmaKeel day to day](#how-to-use-omakeel-day-to-day), [What to do with each finding](#what-to-do-with-each-finding), and [Pin, dismiss, snooze, or fix](#pin-dismiss-snooze-or-fix).
 
@@ -170,7 +170,7 @@ On the board, the finding's **Recommended fix** says to press **Pin this change*
 
 1. Select the finding.
 2. Read the caption above **Dismiss as expected**, then press it. The board says "Dismissed as expected."
-3. The finding moves to the **Dismissed** filter. It stops counting toward the bar, and its dot in the list becomes a hollow ring.
+3. The finding moves to the **Dismissed** filter. It stops counting toward the bar, and its row shows the hollow ○.
 
 A dismissed finding comes back by itself, with a note on the board, when:
 
@@ -225,7 +225,7 @@ The board has three tabs: **Findings**, **MCP servers**, and **Checks**. Snoozed
 
 ### Findings
 
-The list is on the left, and the selected finding is on the right. Host, AI agent, and opt-in findings share the one list. The colored dot on a row shows its level: urgent, warning, or quiet. A hollow ring means the finding is dismissed, and its subtitle starts with "Dismissed". [[Scoring rules|Checks and scoring]] explains the levels.
+The list is on the left, and the selected finding is on the right. Host, AI agent, and opt-in findings share the one list. The shape on a row shows its level, in its colour: ▲ urgent, ◆ warning, or ● quiet. The hollow ○ means the finding is dismissed, and its subtitle starts with "Dismissed". [[Scoring rules|Checks and scoring]] explains the levels.
 
 ### MCP servers
 
@@ -260,7 +260,7 @@ The last card on **Checks** sets how OmaKeel looks. A click saves the choice at 
 | **Borders** | **Normal**, **Strong** | `borders`: `normal`, `strong` |
 | **Bar icon** | **Always show**, **Hide when clear** | Omarchy's `alwaysShow` bar setting |
 
-**Colorblind-safe** shows status in blue (all clear), amber (warning) and vermilion-magenta (urgent), never red against green. **High contrast** uses brighter colours and pure black or white text. Both add a shape to every status: ▲ urgent, ◆ warning, ● quiet or snoozed, ✓ all clear, ○ dismissed. The bar shows the shape before the count, such as `▲ 3`, and `?` or `…` when it cannot say or is scanning. See [Display and accessibility](The-board#display-and-accessibility).
+**Colorblind-safe** shows status in blue (all clear), amber (warning) and vermilion-magenta (urgent), never red against green. **High contrast** uses brighter colours and pure black or white text. Every palette, Theme default included, shows a shape for every status: ▲ urgent, ◆ warning, ● quiet or snoozed, ✓ all clear, ○ dismissed. The bar shows the shape before the count, such as `▲ 3`, and `?` or `…` when it cannot say or is scanning. See [Display and accessibility](The-board#display-and-accessibility).
 
 ### Snoozed
 
@@ -348,7 +348,7 @@ If you select another finding or close the board before you confirm, the confirm
 | `Tab`, `Shift+Tab` | Anywhere on the board | Moves to the next or previous button, link, OWASP chip, fix command box, or the grip, and draws a ring around it |
 | `Enter`, `Space` | On the focused item | Presses it. On the grip, returns the board to the default size |
 
-The focus ring shows only after you press `Tab`. A click with the pointer hides it again. On the **MCP servers** and **Checks** tabs, and while the Quick Start is open, `j`, `k`, and the arrow keys do not move the findings list. They scroll the tab or the Quick Start instead, and while the Quick Start is open `Tab` does not reach the search box under it.
+The focus ring shows only after you press `Tab`. A click with the pointer hides it again, while `Enter` or `Space` keeps it, even with the pointer resting on the button. On the **MCP servers** and **Checks** tabs, and while the Quick Start is open, `j`, `k`, and the arrow keys do not move the findings list. They scroll the tab or the Quick Start instead, and while the Quick Start is open `Tab` does not reach the search box under it.
 
 ### Mouse
 

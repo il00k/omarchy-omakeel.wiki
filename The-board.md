@@ -2,7 +2,7 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
-> **Coming in the next update.** The **Display** options (Colorblind-safe and High contrast colors, status shapes, Large text, Strong borders, keyboard focus rings) and the **Always show icon in bar** switch described here are in [pull request #34](https://github.com/il00k/omarchy-omakeel/pull/34), which is not merged yet. Until it is, keep the bar icon visible from a terminal with `omarchy bar set io.github.il00k.omakeel alwaysShow true --json`.
+> **Coming in the next update.** The status shapes in every palette and the **Display** options (Colorblind-safe and High contrast colors, Large text, Strong borders, keyboard focus rings) and the **Always show icon in bar** switch described here are in [pull request #34](https://github.com/il00k/omarchy-omakeel/pull/34), which is not merged yet. Until it is, keep the bar icon visible from a terminal with `omarchy bar set io.github.il00k.omakeel alwaysShow true --json`.
 
 The review board lists every finding, shows the one you pick in detail, and offers the fix. It only reads `latest.json` and runs nothing on its own.
 
@@ -16,7 +16,7 @@ omarchy-shell shell summon io.github.il00k.omakeel '{}'
 - **MCP servers**: each shared MCP server once, with the agents that use it.
 - **Checks**: each scanner check as a switch, plus prerequisite cards for missing optional tools.
 - **Snoozed**: findings you acknowledged for 7 or 30 days.
-- **Dismissed**: findings you dismissed as expected. Each stays hidden until it changes, and **Restore finding** shows it again. Its row has a hollow ring instead of a filled dot, and the header has a **Dismissed** count tile.
+- **Dismissed**: findings you dismissed as expected. Each stays hidden until it changes, and **Restore finding** shows it again. Its row shows the hollow ○ instead of its level's filled shape, and the header has a **Dismissed** count tile.
 
 Each detail pane is split into **Overview**, **Proof & location**, **CVEs**, and **Recommended fix**. Below them: **Pin this change** on an AI agent drift (not on an MCP server one file sets up more than once: that card has no Pin, and its **Recommended fix** says to remove or rename the copy you do not use), **Dismiss as expected** on other warnings and quiet findings (not on a key or password in a file, a check that cannot run, or an urgent finding; the board says why), and **Acknowledge 7d** / **Acknowledge 30d**. The buttons are off while the scanner runs, and the board says in words what each one did. **Dismiss as expected** dismisses only the finding its card showed, checks it again first, and shows it as dismissed only if that check agrees. CVE ids link to the Arch Security Tracker, with an **NVD** link beside them.
 
@@ -69,10 +69,12 @@ The **Display** card at the end of the **Checks** tab sets how the board and the
 
 | Row | Choices | What it does |
 | --- | --- | --- |
-| **Colors** | **Theme default**, **Colorblind-safe**, **High contrast** | **Colorblind-safe** uses blue for all clear, amber for warnings, and vermilion-magenta for urgent, with no green and no red-against-green pair. **High contrast** uses brighter versions and pure white or black text. Both add a shape to every status. |
+| **Colors** | **Theme default**, **Colorblind-safe**, **High contrast** | **Colorblind-safe** uses blue for all clear, amber for warnings, and vermilion-magenta for urgent, with no green and no red-against-green pair. **High contrast** uses brighter versions and pure white or black text. Every palette, Theme default included, shows the status shapes below. |
 | **Text size** | **Normal**, **Large** | **Large** makes the board's and the card's text a quarter bigger. |
 | **Borders** | **Normal**, **Strong** | **Strong** draws solid 2 px borders around tiles, cards, badges, chips and notices. |
-| **Bar icon** | **Always show**, **Hide when clear** | The **Always show icon in bar** setting, also on the bar card as an **On** or **Off** button. It changes only OmaKeel's own `alwaysShow`, through `omarchy bar set`. |
+| **Bar icon** | **Always show**, **Hide when clear** | The **Always show icon in bar** setting, also on the bar card as an **On** or **Off** button. A choice shows at once, and a second click while the first is saved is saved after it. It changes only OmaKeel's own `alwaysShow`, through `omarchy bar set`. |
+
+In every palette every status has its own shape, in its colour. In Theme default the shapes take your theme's own colours and replace the row dots.
 
 | Status | Shape |
 | --- | --- |
@@ -84,7 +86,7 @@ The **Display** card at the end of the **Checks** tab sets how the board and the
 | Not checked | ? |
 | Scanning | … |
 
-`Tab` and `Shift+Tab` move through every button, link, OWASP chip, the fix command box and the grip, with a 2 px ring around the focused one. `Enter` or `Space` presses it. A pointer click hides the ring again. Nothing flashes, pulses or spins.
+`Tab` and `Shift+Tab` move through every button, link, OWASP chip, the fix command box and the grip, with a 2 px ring around the focused one. `Enter` or `Space` presses it and keeps the ring, even with the pointer resting on the button. A pointer click hides the ring again. Nothing flashes, pulses or spins.
 
 From a terminal: `omakeel-scan config --set palette=colorblind` (or `contrast`, `theme`), `text_size=large`, `borders=strong`, or `=default` to go back.
 

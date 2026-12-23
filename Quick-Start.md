@@ -2,7 +2,7 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
-> **Coming in the next update.** The **Display** options (Colorblind-safe and High contrast colors, status shapes, Large text, Strong borders, keyboard focus rings) and the **Always show icon in bar** switch described here are in [pull request #34](https://github.com/il00k/omarchy-omakeel/pull/34), which is not merged yet. Until it is, keep the bar icon visible from a terminal with `omarchy bar set io.github.il00k.omakeel alwaysShow true --json`.
+> **Coming in the next update.** The status shapes in every palette and the **Display** options (Colorblind-safe and High contrast colors, Large text, Strong borders, keyboard focus rings) and the **Always show icon in bar** switch described here are in [pull request #34](https://github.com/il00k/omarchy-omakeel/pull/34), which is not merged yet. Until it is, keep the bar icon visible from a terminal with `omarchy bar set io.github.il00k.omakeel alwaysShow true --json`.
 
 This page takes you from install to your first reviewed finding on OmaKeel 1.4.2. For every control, key, and command, see [[Help]].
 
@@ -45,12 +45,13 @@ The result is saved to `~/.local/state/omakeel/latest.json`. After this first sc
 | Bar | Meaning |
 | --- | --- |
 | No icon | The last scan found nothing urgent and no warnings |
-| Shield and a number | That many urgent and warning findings |
+| Shield, ▲ and a number | That many urgent and warning findings, at least one of them urgent |
+| Shield, ◆ and a number | That many warnings, and nothing urgent |
 | Shield and **?** | OmaKeel cannot say the machine is clear, for example because `arch-audit` is not installed |
 | Shield and **…** | The first scan is running |
-| Shield alone | Nothing is urgent or a warning, and **Always show icon in bar** is on |
+| Shield and ✓ | Nothing is urgent or a warning, and **Always show icon in bar** is on |
 
-With **Colorblind-safe** or **High contrast** chosen (step 6), the number also gets a shape: `▲ 3` when something is urgent, `◆ 2` for warnings only, and `✓` on a clean machine.
+The shapes tell urgent and warnings-only apart without relying on colour.
 
 Click the shield to open the peek card. It shows one headline, the time of the last scan, and up to three urgent or warning titles. Below them are the **Always show icon in bar** switch, **Rescan**, and **Open board**. Click the shield again, or click anywhere outside the card, to close it.
 
@@ -82,7 +83,7 @@ The findings are on the left. Press `j` and `k` to move through them, and read t
 
 Press **?** in the board header for a short tour of the board inside the board itself. Its **Open full Help** button opens the [[Help]] page on the GitHub Wiki in your browser.
 
-To make OmaKeel easier to see, open the **Checks** tab and scroll to **Display**. **Colors** offers **Colorblind-safe**, which uses blue, amber and vermilion-magenta and never red against green, and **High contrast**. Both add a shape to every status. **Text size** offers **Large**, and **Borders** offers **Strong**. Press `Tab` to move between buttons, with a clear ring around the one that has the focus. See [Display and accessibility](The-board#display-and-accessibility).
+To make OmaKeel easier to see, open the **Checks** tab and scroll to **Display**. **Colors** offers **Colorblind-safe**, which uses blue, amber and vermilion-magenta and never red against green, and **High contrast**. Every status has its own shape in every palette. **Text size** offers **Large**, and **Borders** offers **Strong**. Press `Tab` to move between buttons, with a clear ring around the one that has the focus. See [Display and accessibility](The-board#display-and-accessibility).
 
 ## 7. Rescan after a fix
 
