@@ -18,9 +18,10 @@ Settings live in `~/.config/omakeel/config.json`, and `omakeel-scan config` prin
 | `kev_notify` | off | Nothing leaves the machine | One desktop notification per newly exploited package CVE |
 | `firmware` | off | Nothing leaves the machine | Lists firmware updates from `fwupdmgr get-updates --json` (warning per device) |
 | `stale_apps` | off | Nothing leaves the machine | Lists launchers whose program is gone and AppImages unchanged for over 365 days (quiet) |
+| `docker_deep` (in review, [PR #41](https://github.com/il00k/omarchy-omakeel/pull/41)) | off | Nothing of yours. Trivy downloads its own list of known security holes (about 50 to 80 MB) at most once a day | Reads your Docker images with Trivy for known security holes, key-shaped files and risky build settings, and checks running containers for privileged mode, host networking and a shared `docker.sock`. Never downloads an image, never scans licenses. Each image is read at most once a day, within a 6 minute budget per scan. See [[Checks and scoring]] |
 | `docker_updates` | off | The name and tag of each image your running containers follow on Docker Hub (for example `library/nginx:latest`), at most 20 per scan, to `hub.docker.com` | Says when Docker Hub has a newer copy than yours, as a quiet card titled "<container> runs an older copy of <image> than Docker Hub has". An image already over six months old shows the old-copy card instead, with Docker Hub's answer under **Proof & location**. It never downloads an image, caches answers for 24 hours, and counts a broken or unreadable answer as "Docker Hub could not be checked" |
 
-The local Docker check, `docker`, is not one of these switches. It is on by default, sends nothing, and runs only read-only Docker commands. See [[Checks and scoring]]. `docker_updates` needs it on.
+The local Docker check, `docker`, is not one of these switches. It is on by default, sends nothing, and runs only read-only Docker commands. See [[Checks and scoring]]. `docker_updates` and `docker_deep` need it on.
 
 No request carries a key, a token, a home-folder path, or anything beyond package names, versions, CVE ids, and public Docker Hub image names and tags.
 
@@ -39,5 +40,6 @@ Every scan writes `prereqs` to `latest.json`, listing the optional tools the ena
 | `omarchy-notification-send` | `omarchy` | `kev_notify` |
 | `ss` | `iproute2` | `exposure` (ports) |
 | `docker` | `docker` | `exposure` (Docker publishing) |
+| `trivy` | `trivy` | `docker_deep` (Deep Docker security scan, in review) |
 
 Full details: [docs/intel.md](https://github.com/il00k/omarchy-omakeel/blob/main/docs/intel.md).

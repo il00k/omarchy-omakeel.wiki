@@ -76,12 +76,36 @@ From the `docker` check, on by default. It reads your running containers and you
 | Unused images | Images with no name that no container uses take 1 GB or more | **Quiet** |
 | Docker could not be checked | Permission denied, no answer, or unreadable output, or Docker Hub could not be reached | **Quiet** |
 
-- An old image alone is for your awareness. Past a year it very likely misses security fixes, so it becomes a **Warning**. No Docker finding is ever **Urgent**: OmaKeel does not scan images for CVEs, and never says an image is vulnerable, only how old it is.
+- An old image alone is for your awareness. Past a year it very likely misses security fixes, so it becomes a **Warning**. No finding from this check is ever **Urgent**: it does not scan images for CVEs, and says only how old an image is. The opt-in deep scan below does read images for CVEs.
 - An image built with a placeholder date (such as 1970-01-01) is never called old.
 - A copy counts as newer only when it was built later than the one the container runs. If the image's name now points at a different image that is older, or has no real date, OmaKeel never calls it newer and offers no command, because starting the container again could switch it to that other image. The card says to decide which copy you want and, to keep the current one, to set the container to it by its image id or give it its own name first. It never says to recreate the container as before.
 - A container whose details OmaKeel cannot read (for example a Docker Compose label with a tab or a line break in it) is left out on its own. The other containers are still checked, so one odd container never hides another one's finding.
 - Docker not installed, or not running, adds nothing.
 - Image findings can be dismissed as expected. They come back when the container gets another image, a newer copy is downloaded, or the image passes a year.
+
+## Deep Docker security scan (`docker_deep`)
+
+> **In review, not released.** The Deep Docker security scan described here is in [pull request #41](https://github.com/il00k/omarchy-omakeel/pull/41), which is not merged yet. It is planned for v1.6.0. Until then, OmaKeel does not show this switch or these cards.
+
+From one opt-in switch, off by default, which needs the Docker check on. Trivy reads your images from Docker's own copy (it never downloads one, and never scans licenses), and one narrow read-only Docker command reads how running containers are set up. Nothing uses `sudo`, and nothing is changed.
+
+| Finding | Condition | Level |
+| --- | --- | --- |
+| Known security holes in an image | A High or Critical CVE on CISA's exploited list (KEV), in an image a running container uses | **Urgent** |
+| Known security holes in an image | A KEV CVE in an image no container runs, or a CVE with a fix in a running container's image | **Warning** |
+| Known security holes in an image | Any other High or Critical CVE | **Quiet** |
+| Files that look like passwords or keys | Trivy found a key-shaped file in the image. Only its path and kind are shown, never the key | **Warning** |
+| Built to run as root, or other risky build settings | From the image's own settings | **Quiet** |
+| Full control of your computer (privileged) | A running container is privileged | **Warning** |
+| Can control Docker | Docker's control socket (`docker.sock`), or a folder that holds it, is shared into a running container | **Warning** |
+| Shares your computer's network (host networking) | A running container uses host networking | **Quiet** |
+| Trivy not installed, older data, could not check an image, images waiting | A part of the scan could not run | **Quiet** |
+
+- One card per image lists every CVE with its package and the version that fixes it. Its id includes the image id, so the same CVE in two images is two cards.
+- Each image is read at most once a day, one at a time, and a scan stops after about 6 minutes; the rest wait for the next scan. Trivy's list (about 50 to 80 MB) is downloaded at most once a day.
+- An image that could not be read, or is still waiting, is never an all clear, and keeps its earlier snoozes.
+- Everything but a KEV hole in a running container can be dismissed as expected, for example a harmless test key inside a public image.
+- Full details: [docs/scoring.md](https://github.com/il00k/omarchy-omakeel/blob/feat/docker-deep-security-scan/docs/scoring.md#deep-docker-security-scan-docker_deep) on the PR branch.
 
 ## Drift
 

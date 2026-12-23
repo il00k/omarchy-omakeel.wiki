@@ -12,7 +12,7 @@ omarchy-shell shell summon io.github.il00k.omakeel '{}'
 
 - **Findings**: host, AI agent, Docker and opt-in intel findings in one list, with count tiles, a **System posture** strip (kernel, reboot, firewall), filter tabs, search, snoozes and dismissals.
 - **MCP servers**: each shared MCP server once, with the agents that use it.
-- **Checks**: each scanner check as a switch, plus prerequisite cards for missing optional tools. **Docker containers and images** is on by default; **Newer Docker images online** is off by default.
+- **Checks**: each scanner check as a switch, plus prerequisite cards for missing optional tools. **Docker containers and images** is on by default; **Newer Docker images online** is off by default. **Deep Docker security scan** (in review in [PR #41](https://github.com/il00k/omarchy-omakeel/pull/41), not released) is off by default; below the switches, its card says what it found, one line at a time, each line led by its state's shape and said in words, with when images were last read and a **How do I know I'm protected?** note.
 - **Snoozed**: findings you acknowledged for 7 or 30 days.
 - **Dismissed**: findings you dismissed as expected. Each stays hidden until it changes, and **Restore finding** shows it again. Its row shows the hollow ○ instead of its level's filled shape, and the header has a **Dismissed** count tile.
 

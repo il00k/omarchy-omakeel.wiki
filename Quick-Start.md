@@ -26,6 +26,8 @@ OmaKeel never runs this for you. The full list is in [Installation](https://gith
 
 If you already use Docker, there is nothing to add. The **Docker containers and images** check is on by default. It tells you when a running container uses an old copy of its software (a **Warning** once that copy is over a year old) and when unused images pile up on disk. It only reads, and stays silent when Docker is not installed or not running. Your user must be able to reach Docker, which usually means being in the `docker` group; read [[Troubleshooting]] before you add yourself. **Newer Docker images online** asks Docker Hub whether newer copies exist. It is off until you turn it on under **Checks**, and needs the Docker check on and an internet connection. Do not install Docker just for OmaKeel.
 
+**Deep Docker security scan** (in review in [PR #41](https://github.com/il00k/omarchy-omakeel/pull/41), not released) also reads your images for known security holes, files that look like passwords or keys, and risky settings, and checks running containers for settings that give them power over your computer. It is off by default because it downloads a list of about 50 to 80 MB once a day and keeps the disk busy while it reads each image. The image part needs Trivy: `sudo pacman -Syu --needed trivy`. See [[Help]].
+
 ## 2. Install the plugin
 
 ```bash
