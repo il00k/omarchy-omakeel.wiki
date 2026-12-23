@@ -16,7 +16,7 @@ OmaKeel needs Omarchy 4.6.1 or later. Its scanner uses only the Python 3 standar
 | Package vulnerabilities | `arch-audit` | Optional. Without it, OmaKeel shows a quiet hint and still runs the other checks |
 | Firewall state | `ufw` | Optional. Without it, OmaKeel reports the firewall as not installed |
 | Docker ports, and Docker containers and images (on by default), plus Newer Docker images online (off by default, needs the internet) | `docker`, already there if you use Docker (your user must reach the daemon, usually through the `docker` group) | Optional. Without Docker, these checks say nothing. Do not install Docker just for OmaKeel |
-| Developer tools and Kernel security fixes (on by default, need the internet) (coming in v1.5.0, [PR #43](https://github.com/il00k/omarchy-omakeel/pull/43)) | Nothing to add. It reads `mise` if you use it, and the tools on your PATH | Built in. Do not install mise or any tool just for OmaKeel |
+| Developer tools and Kernel security fixes (on by default, need the internet) | Nothing to add. It reads `mise` if you use it, and the tools on your PATH | Built in. Do not install mise or any tool just for OmaKeel |
 | Copy-to-clipboard for fixes | `wl-clipboard` (`wl-copy`) | Optional |
 | Deep Docker security scan, images part (off by default; in review, coming in v1.5.0, [PR #41](https://github.com/il00k/omarchy-omakeel/pull/41)) | `trivy` (`sudo pacman -Syu --needed trivy`) | Optional. Without it, that scan still checks running containers' settings and shows a quiet note with the install command |
 | Firmware updates (opt-in) | `fwupd` (`fwupdmgr`) | Optional |

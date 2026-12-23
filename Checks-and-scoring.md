@@ -2,6 +2,8 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
+> **Coming in v1.5.0.** The **Developer tools** and **Kernel security fixes** checks on this page are in [pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43), which is not merged yet. Until it ships, OmaKeel does not show these switches, cards or findings.
+
 OmaKeel gives every finding one of three levels. Only **Urgent** and **Warning** light the bar. **Quiet** appears on the review board only.
 
 | Level | Colour | Bar | Meaning |
@@ -10,7 +12,7 @@ OmaKeel gives every finding one of three levels. Only **Urgent** and **Warning**
 | Warning | amber | shown | Act soon. A fix is ready, or a protection is off. |
 | Quiet | none | board only | Recorded for your awareness. |
 
-The scanner's switches are `host_cves`, `kernel`, `exposure`, `agents` and `docker` (on by default), `runtimes` and `kernel_cves` (on by default, (coming in v1.5.0, [PR #43](https://github.com/il00k/omarchy-omakeel/pull/43))), plus the six opt-in checks on [[Opt-in checks and prerequisites]].
+The scanner's switches are `host_cves`, `kernel`, `exposure`, `agents` and `docker` (on by default), `runtimes` and `kernel_cves` (on by default,), plus the six opt-in checks on [[Opt-in checks and prerequisites]].
 
 ## Vulnerable packages (`cve-package`)
 

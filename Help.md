@@ -2,6 +2,8 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
+> **Coming in v1.5.0.** The **Developer tools** and **Kernel security fixes** checks on this page are in [pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43), which is not merged yet. Until it ships, OmaKeel does not show these switches, cards or findings.
+
 This page lists every view, control, key, and command in OmaKeel as installed from the main branch (1.4.2 and the fixes merged since). If you have just installed it, start with the [[Quick Start]]. To learn what to do with a finding, read [How to use OmaKeel day to day](#how-to-use-omakeel-day-to-day), [What to do with each finding](#what-to-do-with-each-finding), and [Pin, dismiss, snooze, or fix](#pin-dismiss-snooze-or-fix).
 
 ## How to use OmaKeel day to day
@@ -10,12 +12,12 @@ OmaKeel never changes anything on its own. It looks, tells you what it found, an
 
 1. **Look at the bar.** No shield means nothing is urgent and there are no warnings. A shield with ▲ and a number, such as `▲ 3`, means something is urgent, and the number counts urgent and warning findings together. A shield with ◆ and a number, such as `◆ 2`, means warnings and nothing urgent. A shield with ✓ means all is clear, and shows only while **Always show icon in bar** is on. A shield with **?** means OmaKeel cannot say the machine is clear, for example because a check could not run, the last scan could not be read, or the first scan failed. A shield with **…** means the first scan is running.
 2. **Open the board.** Click the shield to open the peek card, then press **Open board**.
-3. **Read the header.** The **Urgent**, **Warning**, **Quiet**, **Snoozed**, and **Dismissed** numbers at the top only count the findings. They are not buttons. The **System posture** strip shows the running kernel, whether a reboot is needed, and whether the firewall (ufw) is on. Below the title, a line such as "Since the last scan: 1 new, 0 resolved." tells you what changed. On a short board these are hidden to leave room for the list.
+3. **Read the header.** The **Urgent**, **Warning**, **Quiet**, **Snoozed**, and **Dismissed** numbers at the top only count the findings. They are not buttons. The **System posture** strip shows the running kernel, whether a reboot is needed, whether the firewall (ufw) is on, and **Machine scan**: how many developer tools and which kernel the machine scan checked. Below the title, a line such as "Since the last scan: 1 new, 0 resolved." tells you what changed. On a short board these are hidden to leave room for the list.
 4. **Narrow the list.** Press a filter button above the search box, such as **Urgent (3)** or **Warning (1)**, to see only those findings. The filters always show the counts, also on a short board. You can also type in the search box, for example a package name, a port number, or `drift`.
 5. **Pick a finding.** Click it, or press `j` and `k`. Its detail on the right has these cards:
    - **Overview** says what was found and why it matters.
    - **Proof & location** shows what OmaKeel saw and where, such as a file and line. A key or password is always shown as `[redacted]`.
-   - **CVEs** (package findings, and image findings from the deep Docker scan) lists each known flaw. A package's CVE links to the Arch Security Tracker and NVD; a CVE inside a Docker image links to NVD only.
+   - **CVEs** lists each known flaw: for packages, image findings from the deep Docker scan, developer tools and the kernel. A package's CVE links to the Arch Security Tracker and NVD; a CVE inside a Docker image, a developer tool or the kernel links to NVD only.
    - **Recommended fix** says what to do.
 6. **Choose how to fix it.** OmaKeel never runs a fix for you:
    - **Copy fix** copies a command. It shows only when the fix has a command. Paste it into a terminal, read it, and run it yourself. Some findings have no command. For drift you reviewed and trust, press **Pin this change** instead. See [Pin a change you trust](#pin-a-change-you-trust).
@@ -129,20 +131,21 @@ A **CVE** is a security hole that has been published, with an id such as `CVE-20
 
 > **Coming in v1.5.0.** The developer tools and kernel checks described here are in [pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43), which is not merged yet. Until it ships, OmaKeel does not show these switches, cards or findings.
 
-A developer tool is a program such as Node.js, Python or Go that runs code you or your projects write. Tools installed with pacman are checked by the Arch advisory check. This check covers the ones pacman does not know about: tools installed by mise, nvm, asdf or pyenv, or by hand.
+A developer tool is a program such as Node.js, Python or Go that runs code you or your projects write. Tools installed with pacman are checked by the Arch advisory check. This check covers the ones pacman does not know about: tools installed by mise, nvm, asdf or pyenv, or by hand. Node.js, pnpm and Go are checked against public security lists; Python, Bun, Deno and Ruby installed outside pacman are listed on the **Machine scan** card but not checked yet.
 
 - **"Node.js 26.13.1 has a known security flaw"**: a Critical or High flaw is known in that exact version. The card says where it is installed (for example "Installed by mise at ~/.local/share/mise/installs/node/26.13.1"), which flaws (with links to NVD), and the first release that fixes them.
   - **Your default version** (Urgent): run the command shown, such as `mise use -g node@26.15.1`, to install the fixed release and make it your default. OmaKeel never runs it.
   - **Installed, not your default** (Warning): it only runs when a project asks for it, so it matters less. If no project needs it, the command shown (such as `mise uninstall node@26.13.1`) removes it; otherwise move that project to the fixed release.
   - **No fixed release yet** (Quiet): nothing to install yet; OmaKeel shows the command once a fix is out.
   - **Installed by hand**: no command, because OmaKeel cannot tell which installer put it there. Update it the way you installed it.
+  - **Default unknown** (Warning): OmaKeel could not tell whether this is your default version (for example an nvm default of `lts/*`). It shows no command; check whether you still use it, then update or remove it with the tool that installed it.
 - The **Machine scan** card on the **Checks** tab lists every tool found, with its version, how it was installed, whether it is your default, and whether it was checked.
 
 ### Kernel security fixes
 
 > **Coming in v1.5.0.** The developer tools and kernel checks described here are in [pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43), which is not merged yet. Until it ships, OmaKeel does not show these switches, cards or findings.
 
-The kernel is the core of Linux. OmaKeel asks a public list (OSV) which known flaws affect the exact kernel you run.
+The kernel is the core of Linux. OmaKeel asks a public list (OSV) which known flaws affect the exact kernel you run. The first scan of a day can take up to about a minute longer while OSV answers for the kernel; the answer is saved for 24 hours, so later scans that day are quick.
 
 - **"Your Linux kernel (7.3.10) has a known security flaw: CVE-…"**, with whether this computer is exposed right now:
   - **■ Active exposure** (Urgent): the part of Linux the flaw is in is loaded. Run `omarchy update`, then restart, as soon as Arch ships a kernel with the fix.
@@ -314,8 +317,8 @@ Each check has an **On** or **Off** switch and a hint that says what it reads or
 | **Firmware updates (fwupd)** | `firmware` | Off |
 | **Stale apps** | `stale_apps` | Off |
 | **Newer Docker images online** | `docker_updates` | Off |
-| **Developer tools (Node.js, Python, Go and more)** (coming in v1.5.0, [PR #43](https://github.com/il00k/omarchy-omakeel/pull/43)) | `runtimes` | On |
-| **Kernel security fixes** (coming in v1.5.0, [PR #43](https://github.com/il00k/omarchy-omakeel/pull/43)) | `kernel_cves` | On |
+| **Developer tools (Node.js, Python, Go and more)** | `runtimes` | On |
+| **Kernel security fixes** | `kernel_cves` | On |
 | **Deep Docker security scan** (in review, coming in v1.5.0, [PR #41](https://github.com/il00k/omarchy-omakeel/pull/41)) | `docker_deep` | Off |
 
 When a switched-on check needs a tool that is not installed, the tab also shows **Install a tool to enable a check**. **Copy command** copies the install command. OmaKeel never runs it. See [[Opt-in intelligence|Opt-in checks and prerequisites]] for what each opt-in check sends.
@@ -355,7 +358,7 @@ Press **?** in the board header for a short tour inside the board. Its first lin
 | **Expand** / **Restore** | Fills the screen with a margin, or goes back to the default size |
 | **Close** | Closes the board |
 | **Urgent**, **Warning**, **Quiet**, **Snoozed**, and **Dismissed** tiles | Show the counts. They are not buttons |
-| **System posture** | Shows the running kernel, whether a reboot is needed, and the firewall state |
+| **System posture** | Shows the running kernel, whether a reboot is needed, the firewall state, and what the machine scan checked (**Machine scan**) |
 | **Rescan** | Runs every check that is switched on. It reads "Scanning this machine" while the board is busy |
 | **Host CVEs**, **Kernel and reboot**, **Firewall and ports** | Switch that check on or off, then rescan. They are the same switches as on the **Checks** tab, not filters |
 

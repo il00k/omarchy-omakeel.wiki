@@ -2,6 +2,8 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
+> **Coming in v1.5.0.** The **Developer tools** and **Kernel security fixes** checks on this page are in [pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43), which is not merged yet. Until it ships, OmaKeel does not show these switches, cards or findings.
+
 The review board lists every finding, shows the one you pick in detail, and offers the fix. It only reads `latest.json` and runs nothing on its own.
 
 ```bash
@@ -10,7 +12,7 @@ omarchy-shell shell summon io.github.il00k.omakeel '{}'
 
 ## Views
 
-- **Findings**: host, AI agent, Docker and opt-in intel findings in one list, with count tiles, a **System posture** strip (kernel, reboot, firewall), filter tabs, search, snoozes and dismissals.
+- **Findings**: host, AI agent, Docker and opt-in intel findings in one list, with count tiles, a **System posture** strip (kernel, reboot, firewall, machine scan), filter tabs, search, snoozes and dismissals.
 - **MCP servers**: each shared MCP server once, with the agents that use it.
 - **Checks**: each scanner check as a switch, plus prerequisite cards for missing optional tools. **Docker containers and images** is on by default; **Newer Docker images online** is off by default. **Deep Docker security scan** (in review in [PR #41](https://github.com/il00k/omarchy-omakeel/pull/41), coming in v1.5.0) is off by default; below the switches, its card says what it found, one line at a time, each line led by its state's shape and said in words, with when images were last read and a **How do I know I'm protected?** note.
 - **Snoozed**: findings you acknowledged for 7 or 30 days.
