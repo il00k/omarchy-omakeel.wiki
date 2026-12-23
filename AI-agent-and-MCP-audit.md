@@ -56,6 +56,10 @@ From a terminal, `omakeel-scan agents-pin --finding '<id>'` pins one drift, and 
 omakeel-scan agents-pin
 ```
 
+## A server set up more than once in one file
+
+A config can list the same server name in more than one MCP section, for example under both `mcpServers` and `mcp`. OmaKeel keeps one accepted version per name in a file, so it cannot tell those entries apart, and pinning one would also decide the other. Such a drift has no **Pin this change** button, and its proof says the server is set up more than once. `agents-pin --finding` refuses it with exit code 4 and writes nothing, so it stays a drift. Remove or rename the copy you do not use, then pin the one you keep.
+
 ## Shared MCP view
 
 The board's **MCP servers** tab lists each MCP server once, with every agent that sets it up, and marks servers that are shared, drifted, or linked to a finding. It never shows a server's command or arguments.
