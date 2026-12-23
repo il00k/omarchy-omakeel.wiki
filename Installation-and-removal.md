@@ -2,6 +2,8 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
+> **Coming in the next update.** The Docker posture check described here (**Docker containers and images** and **Newer Docker images online**) is in [pull request #36](https://github.com/il00k/omarchy-omakeel/pull/36), which is not merged yet. Until it is, OmaKeel does not show these Docker findings or switches.
+
 OmaKeel needs Omarchy 4.6.1 or later. Its scanner uses only the Python 3 standard library, so there is nothing to `pip install`.
 
 ## Requirements
@@ -13,7 +15,7 @@ OmaKeel needs Omarchy 4.6.1 or later. Its scanner uses only the Python 3 standar
 | Listening ports | `ss` (part of `iproute2`) | Recommended |
 | Package vulnerabilities | `arch-audit` | Optional. Without it, OmaKeel shows a quiet hint and still runs the other checks |
 | Firewall state | `ufw` | Optional. Without it, OmaKeel reports the firewall as not installed |
-| Docker ports | `docker` (your user must reach the daemon) | Optional |
+| Docker ports, and Docker containers and images (on by default), plus Newer Docker images online (off by default, needs the internet) | `docker`, already there if you use Docker (your user must reach the daemon, usually through the `docker` group) | Optional. Without Docker, these checks say nothing. Do not install Docker just for OmaKeel |
 | Copy-to-clipboard for fixes | `wl-clipboard` (`wl-copy`) | Optional |
 | Firmware updates (opt-in) | `fwupd` (`fwupdmgr`) | Optional |
 | KEV desktop alerts (opt-in) | `omarchy-notification-send` or `notify-send` (`libnotify`) | Optional |

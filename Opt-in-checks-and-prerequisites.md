@@ -20,7 +20,7 @@ Settings live in `~/.config/omakeel/config.json`, and `omakeel-scan config` prin
 | `kev_notify` | off | Nothing leaves the machine | One desktop notification per newly exploited package CVE |
 | `firmware` | off | Nothing leaves the machine | Lists firmware updates from `fwupdmgr get-updates --json` (warning per device) |
 | `stale_apps` | off | Nothing leaves the machine | Lists launchers whose program is gone and AppImages unchanged for over 365 days (quiet) |
-| `docker_updates` | off | The name and tag of each image your running containers follow on Docker Hub (for example `library/nginx:latest`), at most 20 per scan, to `hub.docker.com` | Says when Docker Hub has a newer copy than yours (quiet). It never downloads an image, and caches answers for 24 hours |
+| `docker_updates` | off | The name and tag of each image your running containers follow on Docker Hub (for example `library/nginx:latest`), at most 20 per scan, to `hub.docker.com` | Says when Docker Hub has a newer copy than yours, as a quiet card titled "<container> runs an older copy of <image> than Docker Hub has". An image already over six months old shows the old-copy card instead, with Docker Hub's answer under **Proof & location**. It never downloads an image, caches answers for 24 hours, and counts a broken or unreadable answer as "Docker Hub could not be checked" |
 
 The local Docker check, `docker`, is not one of these switches. It is on by default, sends nothing, and runs only read-only Docker commands. See [[Checks and scoring]]. `docker_updates` needs it on.
 

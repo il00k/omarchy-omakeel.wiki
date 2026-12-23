@@ -74,11 +74,11 @@ From the `docker` check, on by default. It reads your running containers and you
 | Old copy of its software | The image a running container uses was built 180 to 364 days ago | **Quiet** |
 | Old copy of its software | Built 365 days ago or more | **Warning** |
 | Still runs the old copy | A newer copy is already downloaded, but the container still runs the old one | **Quiet**, or **Warning** past a year |
-| Newer copy on Docker Hub | Opt-in `docker_updates` only | **Quiet** |
+| Newer copy on Docker Hub ("… runs an older copy of … than Docker Hub has") | Opt-in `docker_updates` only, while the image is under 180 days old. An older image shows the old-copy card instead, with Docker Hub's answer under **Proof & location** | **Quiet** |
 | Unused images | Images with no name that no container uses take 1 GB or more | **Quiet** |
 | Docker could not be checked | Permission denied, no answer, or unreadable output, or Docker Hub could not be reached | **Quiet** |
 
-- An old image alone is for your awareness. Past a year it very likely misses security fixes, so it becomes a **Warning**. No Docker finding is ever **Urgent**: OmaKeel does not scan images for CVEs.
+- An old image alone is for your awareness. Past a year it very likely misses security fixes, so it becomes a **Warning**. No Docker finding is ever **Urgent**: OmaKeel does not scan images for CVEs, and never says an image is vulnerable, only how old it is.
 - An image built with a placeholder date (such as 1970-01-01) is never called old.
 - Docker not installed, or not running, adds nothing.
 - Image findings can be dismissed as expected. They come back when the container gets another image, a newer copy is downloaded, or the image passes a year.
