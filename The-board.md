@@ -2,6 +2,8 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
+> **Coming in the next update.** The Docker posture check described here (**Docker containers and images** and **Newer Docker images online**) is in [pull request #36](https://github.com/il00k/omarchy-omakeel/pull/36), which is not merged yet. Until it is, OmaKeel does not show these Docker findings or switches.
+
 The review board lists every finding, shows the one you pick in detail, and offers the fix. It only reads `latest.json` and runs nothing on its own.
 
 ```bash
@@ -10,9 +12,9 @@ omarchy-shell shell summon io.github.il00k.omakeel '{}'
 
 ## Views
 
-- **Findings**: host, AI agent and opt-in intel findings in one list, with count tiles, a **System posture** strip (kernel, reboot, firewall), filter tabs, search, snoozes and dismissals.
+- **Findings**: host, AI agent, Docker and opt-in intel findings in one list, with count tiles, a **System posture** strip (kernel, reboot, firewall), filter tabs, search, snoozes and dismissals.
 - **MCP servers**: each shared MCP server once, with the agents that use it.
-- **Checks**: each scanner check as a switch, plus prerequisite cards for missing optional tools.
+- **Checks**: each scanner check as a switch, plus prerequisite cards for missing optional tools. **Docker containers and images** is on by default; **Newer Docker images online** is off by default.
 - **Snoozed**: findings you acknowledged for 7 or 30 days.
 - **Dismissed**: findings you dismissed as expected. Each stays hidden until it changes, and **Restore finding** shows it again. Its row shows the hollow ○ instead of its level's filled shape, and the header has a **Dismissed** count tile.
 

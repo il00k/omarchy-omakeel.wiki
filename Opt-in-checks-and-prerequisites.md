@@ -2,7 +2,9 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
-Five checks add outside data or extra local reads, and each one is **off by default**. A switch that is off sends nothing, runs nothing and proves nothing. The CISA exploited list (KEV) is not one of these switches; it has been part of the default scan since 1.0.
+> **Coming in the next update.** The Docker posture check described here (**Docker containers and images** and **Newer Docker images online**) is in [pull request #36](https://github.com/il00k/omarchy-omakeel/pull/36), which is not merged yet. Until it is, OmaKeel does not show these Docker findings or switches.
+
+Six checks add outside data or extra local reads, and each one is **off by default**. A switch that is off sends nothing, runs nothing and proves nothing. The CISA exploited list (KEV) is not one of these switches; it has been part of the default scan since 1.0.
 
 ```bash
 omakeel-scan config --set osv=on
@@ -18,10 +20,13 @@ Settings live in `~/.config/omakeel/config.json`, and `omakeel-scan config` prin
 | `kev_notify` | off | Nothing leaves the machine | One desktop notification per newly exploited package CVE |
 | `firmware` | off | Nothing leaves the machine | Lists firmware updates from `fwupdmgr get-updates --json` (warning per device) |
 | `stale_apps` | off | Nothing leaves the machine | Lists launchers whose program is gone and AppImages unchanged for over 365 days (quiet) |
+| `docker_updates` | off | The name and tag of each image your running containers follow on Docker Hub (for example `library/nginx:latest`), at most 20 per scan, to `hub.docker.com` | Says when Docker Hub has a newer copy than yours (quiet). It never downloads an image, and caches answers for 24 hours |
 
-No request carries a key, a token, a home-folder path, or anything beyond package names, versions and CVE ids.
+The local Docker check, `docker`, is not one of these switches. It is on by default, sends nothing, and runs only read-only Docker commands. See [[Checks and scoring]]. `docker_updates` needs it on.
 
-Since v1.4.2, the OSV and CIRCL requests and the CISA KEV fetch all go through the same hardened HTTPS client. Every request uses port 443, and any other port is refused. Every redirect is checked the same way as the first URL (HTTPS, an allowlisted host, port 443, and no user name or password), and at most 5 redirects are followed. One 15 second budget covers the whole request, redirects and body included, so a slow server cannot hold a scan open. OmaKeel does not use `HTTPS_PROXY` or other proxy variables. The KEV client reaches only `www.cisa.gov`, and the OSV and CIRCL client cannot reach it.
+No request carries a key, a token, a home-folder path, or anything beyond package names, versions, CVE ids, and public Docker Hub image names and tags.
+
+Since v1.4.2, the OSV and CIRCL requests and the CISA KEV fetch all go through the same hardened HTTPS client. Every request uses port 443, and any other port is refused. Every redirect is checked the same way as the first URL (HTTPS, an allowlisted host, port 443, and no user name or password), and at most 5 redirects are followed. One 15 second budget covers the whole request, redirects and body included, so a slow server cannot hold a scan open. OmaKeel does not use `HTTPS_PROXY` or other proxy variables. The KEV client reaches only `www.cisa.gov`, the OSV and CIRCL client cannot reach it, and the Docker Hub client reaches only `hub.docker.com`.
 
 ## Prerequisite chooser
 

@@ -2,6 +2,8 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
+> **Coming in the next update.** The Docker posture check described here (**Docker containers and images** and **Newer Docker images online**) is in [pull request #36](https://github.com/il00k/omarchy-omakeel/pull/36), which is not merged yet. Until it is, OmaKeel does not show these Docker findings or switches.
+
 ![OmaKeel preview](https://raw.githubusercontent.com/il00k/omarchy-omakeel/main/preview.png)
 
 OmaKeel (v1.4.2) is a quiet security posture monitor for the Omarchy bar. It stays hidden while your machine is clean, and when something needs attention it says what, why it matters here, and how to fix it.
@@ -19,8 +21,8 @@ These pages describe the main branch. The status shapes, the **Display** options
 | Level | Bar | Examples |
 | --- | --- | --- |
 | **Urgent** ▲ | shown | A CVE on CISA's exploited list, a vulnerable package in use by a running program, a kernel waiting for reboot, a Docker or local service on every interface that the firewall does not block, an AI agent base URL that sends requests to an unknown host |
-| **Warning** ◆ | shown | A high-severity CVE with a pacman fix ready, the firewall (ufw) off or missing, a new port that the firewall blocks, a plaintext key or risky flag in an agent setting, a hidden or injected instruction in an agent file |
-| **Quiet** ● | board only | Unfixed or low/medium CVEs, known ports the firewall blocks, tool hints such as arch-audit not installed, symlinks that leave your home folder |
+| **Warning** ◆ | shown | A high-severity CVE with a pacman fix ready, the firewall (ufw) off or missing, a new port that the firewall blocks, a plaintext key or risky flag in an agent setting, a hidden or injected instruction in an agent file, a running Docker container on an image built over a year ago |
+| **Quiet** ● | board only | Unfixed or low/medium CVEs, known ports the firewall blocks, tool hints such as arch-audit not installed, symlinks that leave your home folder, a Docker container on an image over six months old or older than one already downloaded, unused Docker images filling the disk |
 
 Each level has its own shape on the bar, the card and the board, so it never depends on telling red from green. For colours made for colorblind eyes, choose **Checks** > **Display** > **Colors** > **Colorblind-safe** on the board.
 
@@ -34,9 +36,10 @@ Each level has its own shape on the bar, the card and the board, so it never dep
 - **Accessibility.** Every status has its own shape in every palette: ▲ urgent, ◆ warning, ● quiet, ◔ snoozed, ○ dismissed, ✓ all clear, ? not checked, … scanning. **Checks** > **Display** on the board offers **Colorblind-safe** and **High contrast** colours, **Large** text, **Strong** borders, and the **Bar icon** switch (**Always show** or **Hide when clear**). `Tab` reaches every board control with a clear focus ring, and nothing flashes or pulses. See [[The board]].
 - **Verified fixes.** Each package fix is checked against your configured mirror with `checkupdates`.
 - **AI agent and MCP audit**, with a shared **MCP servers** view and a pinned baseline for drift.
-- **Opt-in intelligence**: OSV.dev lookups, CIRCL CVE details, KEV desktop alerts, firmware updates, and stale apps, all off by default.
+- **Docker containers and images**, on by default and silent when Docker is not installed or not running: running containers on an old copy of their software, containers still on an older copy than the one already downloaded, and unused images filling the disk. It runs only Docker commands that read, and never downloads, stops, removes or changes anything.
+- **Opt-in intelligence**: OSV.dev lookups, CIRCL CVE details, KEV desktop alerts, firmware updates, stale apps, and newer Docker images on Docker Hub, all off by default.
 - **Send to agent** and **Copy fix prompt**, both only on your click. **Send to agent** first shows what will launch and waits for you to confirm with **Launch <agent>**.
-- **Read-only.** The scanner never runs `sudo`, never writes to `/etc`, and never changes the firewall.
+- **Read-only.** The scanner never runs `sudo`, never writes to `/etc`, never changes the firewall, and runs only Docker commands that read.
 
 ## Quick install
 

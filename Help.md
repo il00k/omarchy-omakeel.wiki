@@ -2,6 +2,8 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
+> **Coming in the next update.** The Docker posture check described here (**Docker containers and images** and **Newer Docker images online**) is in [pull request #36](https://github.com/il00k/omarchy-omakeel/pull/36), which is not merged yet. Until it is, OmaKeel does not show these Docker findings or switches.
+
 This page lists every view, control, key, and command in OmaKeel as installed from the main branch (1.4.2 and the fixes merged since). If you have just installed it, start with the [[Quick Start]]. To learn what to do with a finding, read [How to use OmaKeel day to day](#how-to-use-omakeel-day-to-day), [What to do with each finding](#what-to-do-with-each-finding), and [Pin, dismiss, snooze, or fix](#pin-dismiss-snooze-or-fix).
 
 ## How to use OmaKeel day to day
@@ -82,6 +84,21 @@ The **System posture** strip and these findings cover how the machine as a whole
 - **Reboot needed** (`kernel-reboot`, Urgent): a newer kernel is installed, and its fixes start only after a reboot. Save your work and reboot when it suits you.
 
 Make these changes one at a time, then press **Rescan**, so you can see what each one did.
+
+### Docker containers and images
+
+These findings come from the **Docker containers and images** check. They appear only when Docker is installed and running. OmaKeel looks with read-only Docker commands and never downloads, starts, stops or deletes anything.
+
+A container is a program Docker runs from an **image**, a saved copy of that program's software. A container keeps using the copy it started from, even after a newer copy is downloaded, until you start it again.
+
+- **"… runs an old copy of its software"** (`docker:image:<container>`): the image was built over six months ago (Quiet), or over a year ago (Warning). Old copies often miss security fixes. Download the newest copy and start the container again. If you started it with Docker Compose, open a terminal in the folder shown under **Proof & location** and run `docker compose pull && docker compose up -d`. Otherwise, run the `docker pull` command shown, then remove the container and create it again with the same settings.
+- **"… still runs the old copy of its software"**: a newer copy is already downloaded, but the container still runs the old one. Start it again from the newer copy: `docker compose up -d` in its folder, or remove and recreate the container.
+- **"A newer copy of … is on Docker Hub"** (`docker:update:<container>`, only with **Newer Docker images online** on): Docker Hub has a newer copy than yours. Download it and start the container again, as above.
+- **"Unused Docker images are taking up disk space"** (`docker:dangling`, Quiet): old copies with no name that no container uses. `docker image prune` deletes them. It asks before it deletes anything, and keeps every image a container uses.
+- **Expected**: you keep an older version on purpose, for example a database version your app needs. Press **Dismiss as expected**. It comes back if the container gets another image, a newer copy is downloaded, or the image passes a year.
+- **"OmaKeel cannot see Docker"**: Docker said permission denied, usually because your user is not in the `docker` group. Anyone in that group can take full control of the computer through Docker, so adding yourself is a real choice. If you do not want that, switch **Docker containers and images** off on the **Checks** tab. See [[Troubleshooting]].
+
+Removing a container keeps your images, and keeps any data you stored in a Docker volume. Data stored only inside the container is lost, so check where your app keeps its data before you remove it.
 
 ### AI agents and MCP servers
 
@@ -239,11 +256,13 @@ Each check has an **On** or **Off** switch and a hint that says what it reads or
 | **Kernel and reboot** | `kernel` | On |
 | **Firewall and ports** | `exposure` | On |
 | **AI agents and MCP servers** | `agents` | On |
+| **Docker containers and images** | `docker` | On |
 | **Malicious and vulnerable packages (OSV)** | `osv` | Off |
 | **CVE scores and summaries (CIRCL)** | `circl` | Off |
 | **Desktop alert for exploited packages** | `kev_notify` | Off |
 | **Firmware updates (fwupd)** | `firmware` | Off |
 | **Stale apps** | `stale_apps` | Off |
+| **Newer Docker images online** | `docker_updates` | Off |
 
 When a switched-on check needs a tool that is not installed, the tab also shows **Install a tool to enable a check**. **Copy command** copies the install command. OmaKeel never runs it. See [[Opt-in intelligence|Opt-in checks and prerequisites]] for what each opt-in check sends.
 
@@ -387,6 +406,7 @@ python3 bin/omakeel-scan unsnooze exposure:tcp:9000        # show a snoozed or d
 python3 bin/omakeel-scan dismiss exposure:tcp:9000         # hide one expected finding until it changes
 python3 bin/omakeel-scan config                            # show the check switches
 python3 bin/omakeel-scan config --set kernel=off           # switch a check on or off
+python3 bin/omakeel-scan config --set docker=off           # stop checking Docker containers and images
 python3 bin/omakeel-scan config --set board_width=1200 --set board_height=800  # save a board size in pixels
 python3 bin/omakeel-scan config --set board_width=default  # go back to the default width
 python3 bin/omakeel-scan config --set board_expanded=on    # open the board expanded

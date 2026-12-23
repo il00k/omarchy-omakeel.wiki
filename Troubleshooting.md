@@ -2,6 +2,8 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
+> **Coming in the next update.** The Docker posture check described here (**Docker containers and images** and **Newer Docker images online**) is in [pull request #36](https://github.com/il00k/omarchy-omakeel/pull/36), which is not merged yet. Until it is, OmaKeel does not show these Docker findings or switches.
+
 ```bash
 python3 ~/.config/omarchy/plugins/io.github.il00k.omakeel/bin/omakeel-scan status
 ```
@@ -14,6 +16,7 @@ python3 ~/.config/omarchy/plugins/io.github.il00k.omakeel/bin/omakeel-scan statu
 - **"Install arch-audit for package checks".** Run `sudo pacman -Syu --needed arch-audit`, then **Rescan**.
 - **Listening ports are missing.** The port check needs `ss` (`iproute2`).
 - **Docker ports are not reported.** Your user must be able to reach the Docker daemon.
+- **Docker containers and images are not checked.** Docker not installed or not running: OmaKeel says nothing, because there is nothing to check. **"OmaKeel cannot see Docker"**: Docker said permission denied, usually because your user is not in the `docker` group. Anyone in that group can take full control of this computer through Docker, so it is a real choice. To allow it, run `sudo usermod -aG docker $USER`, then log out and back in. If you would rather not, switch **Docker containers and images** off on the **Checks** tab. **"Docker could not be checked"**: run `docker ps` in a terminal to see the error, then rescan. **"Docker Hub could not be checked"**: you are offline or Docker Hub did not answer; your other findings are unchanged. None of these notices lights the bar.
 - **The kernel reboot finding stays after a reboot.** Compare `uname -r` with `ls /usr/lib/modules`, then press **Rescan**.
 - **The board does not open.** Confirm the plugin is enabled (`omarchy plugin list`) and run `omarchy-shell shell reloadPlugins`.
 - **An update changed nothing.** The board still behaves as before, for example it does not remember its size. The running shell keeps the board it already loaded. Run `omarchy restart shell`.

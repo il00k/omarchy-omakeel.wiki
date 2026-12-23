@@ -2,6 +2,8 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
+> **Coming in the next update.** The Docker posture check described here (**Docker containers and images** and **Newer Docker images online**) is in [pull request #36](https://github.com/il00k/omarchy-omakeel/pull/36), which is not merged yet. Until it is, OmaKeel does not show these Docker findings or switches.
+
 OmaKeel gives every finding one of three levels. Only **Urgent** and **Warning** light the bar. **Quiet** appears on the review board only.
 
 | Level | Colour | Bar | Meaning |
@@ -10,7 +12,7 @@ OmaKeel gives every finding one of three levels. Only **Urgent** and **Warning**
 | Warning | amber | shown | Act soon. A fix is ready, or a protection is off. |
 | Quiet | none | board only | Recorded for your awareness. |
 
-The scanner's switches are `host_cves`, `kernel`, `exposure` and `agents` (on by default), plus the five opt-in checks on [[Opt-in checks and prerequisites]].
+The scanner's switches are `host_cves`, `kernel`, `exposure`, `agents` and `docker` (on by default), plus the six opt-in checks on [[Opt-in checks and prerequisites]].
 
 ## Vulnerable packages (`cve-package`)
 
@@ -62,6 +64,24 @@ Exposed ports that an AI or MCP tool listens on are marked on their existing fin
 ## Docker (`exposure-docker`)
 
 A container port published on every interface. Docker writes its own iptables rules, so ufw does not see these ports. Always **Urgent**. Publish the port on `127.0.0.1` instead.
+
+## Docker containers and images (`docker-*`)
+
+From the `docker` check, on by default. It reads your running containers and your images with read-only Docker commands, and never downloads, stops, removes or changes anything.
+
+| Finding | Condition | Level |
+| --- | --- | --- |
+| Old copy of its software | The image a running container uses was built 180 to 364 days ago | **Quiet** |
+| Old copy of its software | Built 365 days ago or more | **Warning** |
+| Still runs the old copy | A newer copy is already downloaded, but the container still runs the old one | **Quiet**, or **Warning** past a year |
+| Newer copy on Docker Hub | Opt-in `docker_updates` only | **Quiet** |
+| Unused images | Images with no name that no container uses take 1 GB or more | **Quiet** |
+| Docker could not be checked | Permission denied, no answer, or unreadable output, or Docker Hub could not be reached | **Quiet** |
+
+- An old image alone is for your awareness. Past a year it very likely misses security fixes, so it becomes a **Warning**. No Docker finding is ever **Urgent**: OmaKeel does not scan images for CVEs.
+- An image built with a placeholder date (such as 1970-01-01) is never called old.
+- Docker not installed, or not running, adds nothing.
+- Image findings can be dismissed as expected. They come back when the container gets another image, a newer copy is downloaded, or the image passes a year.
 
 ## Drift
 
