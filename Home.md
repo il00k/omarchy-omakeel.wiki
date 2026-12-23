@@ -2,13 +2,13 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
-> **Coming in the next update.** The status shapes in every palette and the **Display** options (Colorblind-safe and High contrast colors, Large text, Strong borders, keyboard focus rings) and the **Always show icon in bar** switch described here are in [pull request #34](https://github.com/il00k/omarchy-omakeel/pull/34), which is not merged yet. Until it is, keep the bar icon visible from a terminal with `omarchy bar set io.github.il00k.omakeel alwaysShow true --json`.
-
 ![OmaKeel preview](https://raw.githubusercontent.com/il00k/omarchy-omakeel/main/preview.png)
 
 OmaKeel (v1.4.2) is a quiet security posture monitor for the Omarchy bar. It stays hidden while your machine is clean, and when something needs attention it says what, why it matters here, and how to fix it.
 
 It ranks findings by their real blast radius on this machine: whether an exploited CVE is loaded by a running program, whether a service is reachable past the firewall, and whether a kernel fix is waiting for a reboot. It also audits the AI agent setup in your home folder (Claude Code, Codex, Gemini, Cursor, Grok, T3, the shared `.agents` skills, OpenCode, and `.mcp.json`). That check is offline and static. It never runs an agent or an MCP server.
+
+These pages describe the main branch. The status shapes, the **Display** options and the **Always show icon in bar** switch are merged into main ([PR #34](https://github.com/il00k/omarchy-omakeel/pull/34)) and are not in a release yet: the latest release is still 1.4.2.
 
 - Repository: [github.com/il00k/omarchy-omakeel](https://github.com/il00k/omarchy-omakeel)
 - Plugin id: `io.github.il00k.omakeel`

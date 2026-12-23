@@ -2,8 +2,6 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
-> **Coming in the next update.** The note on what the rescan after `agents-pin --finding` can write is part of [pull request #34](https://github.com/il00k/omarchy-omakeel/pull/34), which is not merged yet. It only describes OmaKeel more exactly. The behavior is the same today.
-
 OmaKeel checks the AI agent setup in your home folder: settings, credentials, MCP servers, rules and skills. It is offline, static and read-only. It never runs an agent, an MCP server, `npx`, `uvx` or any package from a config, and it never sends anything over the network.
 
 It is switched on by default. `omakeel-scan config --set agents=off` turns it off.
