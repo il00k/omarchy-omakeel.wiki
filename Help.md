@@ -120,6 +120,32 @@ A **CVE** is a security hole that has been published, with an id such as `CVE-20
 
 **How do I know I'm protected?** This scan covers the software inside your Docker images and how your running containers are set up. It does not cover what programs inside a running container are doing right now (only the image they started from is read), software outside Docker (the other checks cover that), or security holes nobody has published yet. Without Trivy's separate Java data, Java programs inside images (`.jar` files) are skipped, and the card on the **Checks** tab says so. To add it, run `trivy image --download-java-db-only` yourself once; it is a much larger download, so OmaKeel never starts it. No cards means none of these known problems were found, not that nothing can go wrong.
 
+### Developer tools (Node.js, Python, Go and more)
+
+> **Coming in a later update (v1.6.0).** The developer tools and kernel checks described here are in [pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43), which is not merged yet. Until it ships, OmaKeel does not show these switches, cards or findings.
+
+A developer tool is a program such as Node.js, Python or Go that runs code you or your projects write. Tools installed with pacman are checked by the Arch advisory check. This check covers the ones pacman does not know about: tools installed by mise, nvm, asdf or pyenv, or by hand.
+
+- **"Node.js 26.13.1 has a known security flaw"**: a Critical or High flaw is known in that exact version. The card says where it is installed (for example "Installed by mise at ~/.local/share/mise/installs/node/26.13.1"), which flaws (with links to NVD), and the first release that fixes them.
+  - **Your default version** (Urgent): run the command shown, such as `mise use -g node@26.15.1`, to install the fixed release and make it your default. OmaKeel never runs it.
+  - **Installed, not your default** (Warning): it only runs when a project asks for it, so it matters less. If no project needs it, the command shown (such as `mise uninstall node@26.13.1`) removes it; otherwise move that project to the fixed release.
+  - **No fixed release yet** (Quiet): nothing to install yet; OmaKeel shows the command once a fix is out.
+  - **Installed by hand**: no command, because OmaKeel cannot tell which installer put it there. Update it the way you installed it.
+- The **Machine scan** card on the **Checks** tab lists every tool found, with its version, how it was installed, whether it is your default, and whether it was checked.
+
+### Kernel security fixes
+
+> **Coming in a later update (v1.6.0).** The developer tools and kernel checks described here are in [pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43), which is not merged yet. Until it ships, OmaKeel does not show these switches, cards or findings.
+
+The kernel is the core of Linux. OmaKeel asks a public list (OSV) which known flaws affect the exact kernel you run.
+
+- **"Your Linux kernel (7.3.10) has a known security flaw: CVE-…"**, with whether this computer is exposed right now:
+  - **■ Active exposure** (Urgent): the part of Linux the flaw is in is loaded. Run `omarchy update`, then restart, as soon as Arch ships a kernel with the fix.
+  - **□ Not exposed right now (module not loaded)** (Quiet): that part (a kernel module such as `tls`) is not loaded. Linux can load it by itself, so still update when a fix is available.
+  - **▣ Fix installed, reboot needed** (Warning): restart the computer to start the fixed kernel.
+  - **? Exposure unknown**: OmaKeel cannot tell. Update when a fix is available.
+- **"Developer tools and kernel could not be checked"** or **"… were checked with saved results"**: the public lists could not be reached. Nothing was flagged because of it. See [[Troubleshooting]].
+
 ### AI agents and MCP servers
 
 These findings come from the files in your home folder that set up your AI agents (Claude Code, Codex, Gemini, Cursor, and others) and their MCP servers, the add-on tools an agent can start. The scanner only reads these files. Scanning never starts an agent or an MCP server.
@@ -283,6 +309,8 @@ Each check has an **On** or **Off** switch and a hint that says what it reads or
 | **Firmware updates (fwupd)** | `firmware` | Off |
 | **Stale apps** | `stale_apps` | Off |
 | **Newer Docker images online** | `docker_updates` | Off |
+| **Developer tools (Node.js, Python, Go and more)** (coming in v1.6.0, [PR #43](https://github.com/il00k/omarchy-omakeel/pull/43)) | `runtimes` | On |
+| **Kernel security fixes** (coming in v1.6.0, [PR #43](https://github.com/il00k/omarchy-omakeel/pull/43)) | `kernel_cves` | On |
 | **Deep Docker security scan** (in review, coming in v1.5.0, [PR #41](https://github.com/il00k/omarchy-omakeel/pull/41)) | `docker_deep` | Off |
 
 When a switched-on check needs a tool that is not installed, the tab also shows **Install a tool to enable a check**. **Copy command** copies the install command. OmaKeel never runs it. See [[Opt-in intelligence|Opt-in checks and prerequisites]] for what each opt-in check sends.

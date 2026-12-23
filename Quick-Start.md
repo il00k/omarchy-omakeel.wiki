@@ -2,6 +2,8 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
+> **Coming in a later update (v1.6.0).** The **Developer tools** and **Kernel security fixes** checks on this page are in [pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43), which is not merged yet. Until it ships, OmaKeel does not show these switches, cards or findings.
+
 This page takes you from install to your first reviewed finding on OmaKeel 1.4.2. For every control, key, and command, see [[Help]].
 
 ## 1. Check the requirements
@@ -25,6 +27,8 @@ sudo pacman -Syu --needed arch-audit pacman-contrib iproute2
 OmaKeel never runs this for you. The full list is in [Installation](https://github.com/il00k/omarchy-omakeel/blob/main/docs/installation.md#requirements).
 
 If you already use Docker, there is nothing to add. The **Docker containers and images** check is on by default. It tells you when a running container uses an old copy of its software (a **Warning** once that copy is over a year old) and when unused images pile up on disk. It only reads, and stays silent when Docker is not installed or not running. Your user must be able to reach Docker, which usually means being in the `docker` group; read [[Troubleshooting]] before you add yourself. **Newer Docker images online** asks Docker Hub whether newer copies exist. It is off until you turn it on under **Checks**, and needs the Docker check on and an internet connection. Do not install Docker just for OmaKeel.
+
+There is nothing to add for **Developer tools** and **Kernel security fixes** either (coming in v1.6.0, [PR #43](https://github.com/il00k/omarchy-omakeel/pull/43)). Both are on by default. They check Node.js, pnpm, Go and other tools installed outside pacman, and the kernel you run, against public security lists, sending only version numbers. A kernel flaw says whether this computer is exposed right now. The **Machine scan** card on the **Checks** tab shows what was checked, even when nothing was found. See [[Help]].
 
 **Deep Docker security scan** (in review in [PR #41](https://github.com/il00k/omarchy-omakeel/pull/41), coming in v1.5.0) also reads your images for known security holes, files that look like passwords or keys, and risky settings, and checks running containers for settings that give them power over your computer. It is off by default because it downloads a list of about 50 to 80 MB once a day and keeps the disk busy while it reads each image. The image part needs Trivy: `sudo pacman -Syu --needed trivy`. See [[Help]].
 
