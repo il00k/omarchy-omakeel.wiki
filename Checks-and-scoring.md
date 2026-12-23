@@ -85,7 +85,7 @@ From the `docker` check, on by default. It reads your running containers and you
 
 ## Deep Docker security scan (`docker_deep`)
 
-> **In review, not released.** The Deep Docker security scan described here is in [pull request #41](https://github.com/il00k/omarchy-omakeel/pull/41), which is not merged yet. It is planned for v1.6.0. Until then, OmaKeel does not show this switch or these cards.
+> **In review, coming in v1.5.0.** The Deep Docker security scan described here is in [pull request #41](https://github.com/il00k/omarchy-omakeel/pull/41), which is not merged yet. It is coming in v1.5.0. Until then, OmaKeel does not show this switch or these cards.
 
 From one opt-in switch, off by default, which needs the Docker check on. Trivy reads your images from Docker's own copy (it never downloads one, and never scans licenses), and one narrow read-only Docker command reads how running containers are set up. Nothing uses `sudo`, and nothing is changed.
 

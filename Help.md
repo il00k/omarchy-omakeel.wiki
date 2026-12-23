@@ -101,7 +101,7 @@ Removing a container keeps your images, and keeps any data you stored in a Docke
 
 ### Deep Docker security scan
 
-> **In review, not released.** The Deep Docker security scan described here is in [pull request #41](https://github.com/il00k/omarchy-omakeel/pull/41), which is not merged yet. It is planned for v1.6.0. Until then, OmaKeel does not show this switch or these cards.
+> **In review, coming in v1.5.0.** The Deep Docker security scan described here is in [pull request #41](https://github.com/il00k/omarchy-omakeel/pull/41), which is not merged yet. It is coming in v1.5.0. Until then, OmaKeel does not show this switch or these cards.
 
 These cards appear only after you turn on **Deep Docker security scan** on the **Checks** tab. It is off by default because it costs something: Trivy, a free scanner, downloads a list of known security holes (about 50 to 80 MB, at most once a day), and reading each image keeps your disk busy for a while. On a spinning hard drive you may hear it. OmaKeel reads each image at most once a day, one at a time, and for at most a few minutes per scan; the rest wait for the next scan. It never downloads an image and never starts, stops or changes a container.
 
@@ -283,7 +283,7 @@ Each check has an **On** or **Off** switch and a hint that says what it reads or
 | **Firmware updates (fwupd)** | `firmware` | Off |
 | **Stale apps** | `stale_apps` | Off |
 | **Newer Docker images online** | `docker_updates` | Off |
-| **Deep Docker security scan** (in review, [PR #41](https://github.com/il00k/omarchy-omakeel/pull/41)) | `docker_deep` | Off |
+| **Deep Docker security scan** (in review, coming in v1.5.0, [PR #41](https://github.com/il00k/omarchy-omakeel/pull/41)) | `docker_deep` | Off |
 
 When a switched-on check needs a tool that is not installed, the tab also shows **Install a tool to enable a check**. **Copy command** copies the install command. OmaKeel never runs it. See [[Opt-in intelligence|Opt-in checks and prerequisites]] for what each opt-in check sends.
 
