@@ -20,7 +20,7 @@ python3 ~/.config/omarchy/plugins/io.github.il00k.omakeel/bin/omakeel-scan statu
 - **The board does not open.** Confirm the plugin is enabled (`omarchy plugin list`) and run `omarchy-shell shell reloadPlugins`.
 - **An update changed nothing.** The board still behaves as before, for example it does not remember its size. The running shell keeps the board it already loaded. Run `omarchy restart shell`.
 - **"Could not verify the fix".** `checkupdates` failed or `pacman-contrib` is not installed.
-- **An MCP server or skill is marked as changed.** If you made the change on purpose, press **Pin this change** on its card. From a terminal, `omakeel-scan agents-pin` accepts every change at once.
+- **An MCP server or skill is marked as changed.** If you made the change on purpose, press **Pin this change** on its card. From a terminal, `omakeel-scan agents-pin` accepts every change at once. If one file sets up the same MCP server more than once, for example under both `mcpServers` and `mcp`, its card has no **Pin this change**, and `agents-pin --finding` refuses it with exit code 4: remove or rename the copy you do not use, then pin the one you keep.
 - **An agent finding says a key is in plain text.** Move the key to an environment variable or a secret store, rotate it, and rescan.
 
 Full guide: [docs/troubleshooting.md](https://github.com/il00k/omarchy-omakeel/blob/main/docs/troubleshooting.md).

@@ -48,13 +48,15 @@ OmaKeel never stores, prints or shows any part of a secret value. A finding carr
 
 The first scan records a baseline of hashes for each MCP server entry, skill file, and risky setting per config file, and flags nothing. Later scans flag changed MCP servers/skills (`agent-mcp-drift`, `agent-skill-drift`) and configs that gained a riskier setting (`agent-config-drift`) until you accept them (formatting, key order, renames, and removed risks stay quiet; OmaKeel never edits agent configs).
 
-To accept one change you reviewed, press **Pin this change** on its card. It pins only that change, exactly as the card showed it, and rescans so the card clears. If the file changed again since, nothing is pinned and the board says so. A drift cannot be dismissed: pinning is how you trust a change.
+To accept one change you reviewed, press **Pin this change** on its card. It pins only that change, exactly as the card showed it, and rescans so the card clears. An MCP server that one file sets up more than once has no **Pin this change**; see below. If the file changed again since, nothing is pinned and the board says so. A drift cannot be dismissed: pinning is how you trust a change.
 
 From a terminal, `omakeel-scan agents-pin --finding '<id>'` pins one drift, and this accepts everything at once, also changes the board does not show:
 
 ```bash
 omakeel-scan agents-pin
 ```
+
+`agents-pin --finding` rescans after it pins (exit 0) or finds the drift changed (exit 5). When it refuses, with exit 2 (not a drift) or 4 (a server set up more than once), it writes nothing and does not rescan. `agents-pin` alone writes only OmaKeel's baseline file and does not rescan.
 
 ## A server set up more than once in one file
 
