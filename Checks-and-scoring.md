@@ -103,7 +103,7 @@ From one opt-in switch, off by default, which needs the Docker check on. Trivy r
 | Shares your computer's network (host networking) | A running container uses host networking | **Quiet** |
 | Trivy not installed, older data, could not check an image, images waiting or past the 40 OmaKeel reads, some running containers not read, CISA's exploited list missing (with Host CVEs off), images Docker did not describe, the deep scan unable to run because Docker refused or failed | A part of the scan could not run | **Quiet**. All but older data are gaps: the bar shows **?** instead of all clear while one shows |
 
-- One card per image lists every CVE with its package and the version that fixes it. Its id includes the image id, so the same CVE in two images is two cards.
+- One card per image lists up to 300 CVEs, known-exploited ones first, with the package and the version that fixes it for the 150 most serious. Its level and counts use every hole, also past the list. Its id includes the image id, so the same CVE in two images is two cards.
 - Each image is read at most once a day, one at a time, and a scan stops after about 6 minutes; the rest wait for the next scan. Trivy's list (about 50 to 80 MB) is downloaded at most once a day.
 - An image that could not be read, or is still waiting, is never an all clear: its cards are never counted as resolved, it keeps its earlier snoozes, and the bar shows **?**.
 - A running container whose settings cannot be read (for example more than 200 mounts) is left out on its own, and the board says not every container was checked instead of showing all clear.
