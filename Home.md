@@ -2,6 +2,8 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
+> **Coming in the next update.** The status shapes in every palette and the **Display** options (Colorblind-safe and High contrast colors, Large text, Strong borders, keyboard focus rings) and the **Always show icon in bar** switch described here are in [pull request #34](https://github.com/il00k/omarchy-omakeel/pull/34), which is not merged yet. Until it is, keep the bar icon visible from a terminal with `omarchy bar set io.github.il00k.omakeel alwaysShow true --json`.
+
 ![OmaKeel preview](https://raw.githubusercontent.com/il00k/omarchy-omakeel/main/preview.png)
 
 OmaKeel (v1.4.2) is a quiet security posture monitor for the Omarchy bar. It stays hidden while your machine is clean, and when something needs attention it says what, why it matters here, and how to fix it.
@@ -16,16 +18,20 @@ It ranks findings by their real blast radius on this machine: whether an exploit
 
 | Level | Bar | Examples |
 | --- | --- | --- |
-| **Urgent** (red) | shown | A CVE on CISA's exploited list, a vulnerable package in use by a running program, a kernel waiting for reboot, a Docker or local service on every interface that the firewall does not block, an AI agent base URL that sends requests to an unknown host |
-| **Warning** (amber) | shown | A high-severity CVE with a pacman fix ready, the firewall (ufw) off or missing, a new port that the firewall blocks, a plaintext key or risky flag in an agent setting, a hidden or injected instruction in an agent file |
-| **Quiet** | board only | Unfixed or low/medium CVEs, known ports the firewall blocks, tool hints such as arch-audit not installed, symlinks that leave your home folder |
+| **Urgent** ▲ | shown | A CVE on CISA's exploited list, a vulnerable package in use by a running program, a kernel waiting for reboot, a Docker or local service on every interface that the firewall does not block, an AI agent base URL that sends requests to an unknown host |
+| **Warning** ◆ | shown | A high-severity CVE with a pacman fix ready, the firewall (ufw) off or missing, a new port that the firewall blocks, a plaintext key or risky flag in an agent setting, a hidden or injected instruction in an agent file |
+| **Quiet** ● | board only | Unfixed or low/medium CVEs, known ports the firewall blocks, tool hints such as arch-audit not installed, symlinks that leave your home folder |
+
+Each level has its own shape on the bar, the card and the board, so it never depends on telling red from green. For colours made for colorblind eyes, choose **Checks** > **Display** > **Colors** > **Colorblind-safe** on the board.
 
 ## Main features
 
-- **Hidden until it matters.** The bar icon appears only for urgent or warning findings, and its count is the number of those.
+- **Hidden until it matters.** The bar icon appears only for urgent or warning findings. Its count is the number of those, after the shape of the worst one: `▲ 3` when something is urgent, `◆ 2` for warnings only.
 - **Never a false all-clear.** When a check could not run, the bar shows a neutral **?** and the card names what was not checked.
-- **Review board.** Count tiles, a **System posture** strip (kernel, reboot, firewall), filter tabs, search, snoozes, **Pin this change** and **Dismiss as expected** buttons (coming with [PR #32](https://github.com/il00k/omarchy-omakeel/pull/32)), and detail cards split into **Overview**, **Proof & location**, **CVEs**, and **Recommended fix**.
+- **Compact bar peek.** A click opens a short card with one headline, led by its state's shape (the alert count, what could not be checked, or the ✓ all-clear), the last scan, up to three urgent or warning titles, an **Always show icon in bar** button that reads **On** or **Off**, **Rescan**, and **Open board**.
+- **Review board.** Count tiles, a **System posture** strip (kernel, reboot, firewall), filter tabs, search, snoozes, **Pin this change** and **Dismiss as expected** buttons, and detail cards split into **Overview**, **Proof & location**, **CVEs**, and **Recommended fix**.
 - **Quick Start on the board.** Press **?** in the board header for a short tour: what each level means, how to move around and resize the board, what OmaKeel checks, and what it never does. **Open full Help** opens the [[Help]] page in your browser. `Esc` closes the tour first, then the board.
+- **Accessibility.** Every status has its own shape in every palette: ▲ urgent, ◆ warning, ● quiet, ◔ snoozed, ○ dismissed, ✓ all clear, ? not checked, … scanning. **Checks** > **Display** on the board offers **Colorblind-safe** and **High contrast** colours, **Large** text, **Strong** borders, and the **Bar icon** switch (**Always show** or **Hide when clear**). `Tab` reaches every board control with a clear focus ring, and nothing flashes or pulses. See [[The board]].
 - **Verified fixes.** Each package fix is checked against your configured mirror with `checkupdates`.
 - **AI agent and MCP audit**, with a shared **MCP servers** view and a pinned baseline for drift.
 - **Opt-in intelligence**: OSV.dev lookups, CIRCL CVE details, KEV desktop alerts, firmware updates, and stale apps, all off by default.

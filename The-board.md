@@ -70,23 +70,26 @@ The **Display** card at the end of the **Checks** tab sets how the board and the
 | Row | Choices | What it does |
 | --- | --- | --- |
 | **Colors** | **Theme default**, **Colorblind-safe**, **High contrast** | **Colorblind-safe** uses blue for all clear, amber for warnings, and vermilion-magenta for urgent, with no green and no red-against-green pair. **High contrast** uses brighter versions and pure white or black text. Every palette, Theme default included, shows the status shapes below. |
-| **Text size** | **Normal**, **Large** | **Large** makes the board's and the card's text a quarter bigger. |
+| **Text size** | **Normal**, **Large** | **Large** draws the text on the board, its buttons, and the bar card 1.25 times as large. The board window keeps its size, but its smallest size grows to 800×525 so a whole finding row still fits. |
 | **Borders** | **Normal**, **Strong** | **Strong** draws solid 2 px borders around tiles, cards, badges, chips and notices. |
 | **Bar icon** | **Always show**, **Hide when clear** | The **Always show icon in bar** setting, also on the bar card as an **On** or **Off** button. A choice shows at once, and a second click while the first is saved is saved after it. It changes only OmaKeel's own `alwaysShow`, through `omarchy bar set`. |
 
-In every palette every status has its own shape, in its colour. In Theme default the shapes take your theme's own colours and replace the row dots.
+In every palette every status has its own shape, which replaces the row dots. In Theme default a shape takes your theme's colour where it clears 3:1, and the text colour where the theme's colour is too faint, such as a muted gray. The card's headline leads with the same shape as the bar, ✓ when all is clear. In **Colorblind-safe** and **High contrast**, the bar colours only the shape and keeps the shield and the count in its own text colour, at 4.5:1.
 
 | Status | Shape |
 | --- | --- |
 | Urgent | ▲ |
 | Warning | ◆ |
-| Quiet, and snoozed | ● |
+| Quiet | ● |
+| Snoozed | ◔ |
 | All clear | ✓ |
 | Dismissed | ○ |
 | Not checked | ? |
 | Scanning | … |
 
-`Tab` and `Shift+Tab` move through every button, link, OWASP chip, the fix command box and the grip, with a 2 px ring around the focused one. `Enter` or `Space` presses it and keeps the ring, even with the pointer resting on the button. A pointer click hides the ring again. Nothing flashes, pulses or spins.
+`Tab` and `Shift+Tab` move through every button, link, OWASP chip, the fix command box and the grip, with a 2 px ring around the focused one, and a pane scrolls the focused control into view. `Enter` or `Space` presses it and keeps the ring, even with the pointer resting on the button, and a pressed **Display** choice keeps the focus. A pointer click hides the ring again. Nothing flashes, pulses or spins.
+
+A choice still being saved when you close the board is saved anyway.
 
 From a terminal: `omakeel-scan config --set palette=colorblind` (or `contrast`, `theme`), `text_size=large`, `borders=strong`, or `=default` to go back.
 
