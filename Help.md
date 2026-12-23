@@ -17,7 +17,7 @@ OmaKeel never changes anything on its own. It looks, tells you what it found, an
 5. **Pick a finding.** Click it, or press `j` and `k`. Its detail on the right has these cards:
    - **Overview** says what was found and why it matters.
    - **Proof & location** shows what OmaKeel saw and where, such as a file and line. A key or password is always shown as `[redacted]`.
-   - **CVEs** lists each known flaw: for packages, image findings from the deep Docker scan, developer tools and the kernel. A package's CVE links to the Arch Security Tracker and NVD; a CVE inside a Docker image, a developer tool or the kernel links to NVD only.
+   - **CVEs** lists the known flaws: for packages, image findings from the deep Docker scan, developer tools and the kernel. For a Docker image it lists up to 300, known-exploited ones first, with details for the 150 most serious; the counts cover every one. A package's CVE links to the Arch Security Tracker and NVD; a CVE inside a Docker image, a developer tool or the kernel links to NVD only.
    - **Recommended fix** says what to do.
 6. **Choose how to fix it.** OmaKeel never runs a fix for you:
    - **Copy fix** copies a command. It shows only when the fix has a command. Paste it into a terminal, read it, and run it yourself. Some findings have no command. For drift you reviewed and trust, press **Pin this change** instead. See [Pin a change you trust](#pin-a-change-you-trust).
@@ -105,7 +105,7 @@ Removing a container keeps your images, and keeps any data you stored in a Docke
 
 > **In review, coming in v1.5.0.** The Deep Docker security scan described here is in [pull request #41](https://github.com/il00k/omarchy-omakeel/pull/41), which is not merged yet. It is coming in v1.5.0. Until then, OmaKeel does not show this switch or these cards.
 
-These cards appear only after you turn on **Deep Docker security scan** on the **Checks** tab. It is off by default because it costs something: Trivy, a free scanner, downloads a list of known security holes (about 50 to 80 MB, at most once a day), and reading each image keeps your disk busy for a while. On a spinning hard drive you may hear it. OmaKeel reads each image at most once a day, one at a time, and for at most a few minutes per scan; the rest wait for the next scan. It never downloads an image and never starts, stops or changes a container.
+These cards appear only after you turn on **Deep Docker security scan** on the **Checks** tab. It is off by default because it costs something: Trivy, a free scanner, downloads a list of known security holes (about 50 to 80 MB, at most once a day), and reading each image keeps your disk busy for a while. On a spinning hard drive you may hear it. OmaKeel reads each image at most once a day, one at a time, and for at most a few minutes per scan; images it did not reach in that time wait for the next scan. It reads at most 40 images, running containers' images first: any more are not read on any scan, and a quiet note says so. It never downloads an image and never starts, stops or changes a container.
 
 A **CVE** is a security hole that has been published, with an id such as `CVE-2026-1111`. **Trivy** is the tool that reads your images and lists them. Install it with `sudo pacman -Syu --needed trivy` (OmaKeel shows the command and never runs it).
 
