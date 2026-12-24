@@ -2,7 +2,7 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
-> **Coming in v1.5.0.** The **Developer tools** and **Kernel security fixes** checks on this page are merged into main ([pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43)) and are not in a release yet. You get them by installing from main, or with v1.5.0.
+> **Merged, not released yet.** The **Developer tools** and **Kernel security fixes** checks on this page are merged into main ([pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43)) and are not in a release yet. You get them by installing from main, or with the next release.
 
 This page takes you from install to your first reviewed finding on OmaKeel 1.4.2. For every control, key, and command, see [[Help]].
 
@@ -30,7 +30,7 @@ If you already use Docker, there is nothing to add. The **Docker containers and 
 
 There is nothing to add for **Developer tools** and **Kernel security fixes** either. Both are on by default. They find Node.js, pnpm, Go, Python, Bun, Deno and Ruby installed outside pacman, and the kernel you run. Node.js, pnpm, Go and the kernel are checked against public security lists, sending only version numbers; Python, Bun, Deno and Ruby are listed but not checked yet. The first scan of a day can take up to about a minute longer while the kernel lookup answers; the answer is saved for 24 hours, so later scans that day are quick. A kernel flaw says whether this computer is exposed right now. The **Machine scan** card on the **Checks** tab shows what was checked, even when nothing was found. See [[Help]].
 
-**Deep Docker security scan** (in review in [PR #41](https://github.com/il00k/omarchy-omakeel/pull/41), coming in v1.5.0) also reads your images for known security holes, files that look like passwords or keys, and risky settings, and checks running containers for settings that give them power over your computer. It is off by default because it downloads a list of about 50 to 80 MB once a day and keeps the disk busy while it reads each image. The image part needs Trivy: `sudo pacman -Syu --needed trivy`. See [[Help]].
+**Deep Docker security scan** (in review in [PR #41](https://github.com/il00k/omarchy-omakeel/pull/41)) also reads your images for known security holes, files that look like passwords or keys, and risky settings, and checks running containers for settings that give them power over your computer. It is off by default because it downloads a list of about 50 to 80 MB once a day and keeps the disk busy while it reads each image. The image part needs Trivy: `sudo pacman -Syu --needed trivy`. See [[Help]].
 
 ## 2. Install the plugin
 

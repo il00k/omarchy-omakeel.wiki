@@ -2,7 +2,7 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
-> **Coming in v1.5.0.** The **Developer tools** and **Kernel security fixes** checks on this page are merged into main ([pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43)) and are not in a release yet. You get them by installing from main, or with v1.5.0.
+> **Merged, not released yet.** The **Developer tools** and **Kernel security fixes** checks on this page are merged into main ([pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43)) and are not in a release yet. You get them by installing from main, or with the next release.
 
 OmaKeel gives every finding one of three levels. Only **Urgent** and **Warning** light the bar. **Quiet** appears on the review board only.
 
@@ -12,7 +12,7 @@ OmaKeel gives every finding one of three levels. Only **Urgent** and **Warning**
 | Warning | amber | shown | Act soon. A fix is ready, or a protection is off. |
 | Quiet | none | board only | Recorded for your awareness. |
 
-The scanner's switches are `host_cves`, `kernel`, `exposure`, `agents` and `docker` (on by default), `runtimes` and `kernel_cves` (on by default,), plus the seven opt-in checks on [[Opt-in checks and prerequisites]].
+The scanner's switches are `host_cves`, `kernel`, `exposure`, `agents` and `docker` (on by default), `runtimes` and `kernel_cves` (on by default), plus the seven opt-in checks on [[Opt-in checks and prerequisites]].
 
 ## Vulnerable packages (`cve-package`)
 
@@ -87,7 +87,7 @@ From the `docker` check, on by default. It reads your running containers and you
 
 ## Deep Docker security scan (`docker_deep`)
 
-> **In review, coming in v1.5.0.** The Deep Docker security scan described here is in [pull request #41](https://github.com/il00k/omarchy-omakeel/pull/41), which is not merged yet. It is coming in v1.5.0. Until then, OmaKeel does not show this switch or these cards.
+> **In review.** The Deep Docker security scan described here is in [pull request #41](https://github.com/il00k/omarchy-omakeel/pull/41), which is not merged yet. Until it is, OmaKeel does not show this switch or these cards.
 
 From one opt-in switch, off by default, which needs the Docker check on. Trivy reads your images from Docker's own copy (it never downloads one, and never scans licenses), and one narrow read-only Docker command reads how running containers are set up. Nothing uses `sudo`, and nothing is changed.
 
@@ -112,7 +112,7 @@ From one opt-in switch, off by default, which needs the Docker check on. Trivy r
 
 ## Developer tools (`runtime-cve`)
 
-> **Coming in v1.5.0.** The developer tools and kernel checks described here are merged into main ([pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43)) and are not in a release yet. You get them by installing from main, or with v1.5.0.
+> **Merged, not released yet.** The developer tools and kernel checks described here are merged into main ([pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43)) and are not in a release yet. You get them by installing from main, or with the next release.
 
 From the **Developer tools** check (`runtimes`), on by default. It finds Node.js, pnpm, Bun, Python, Go, Deno and Ruby installed outside pacman, by mise, nvm, asdf, pyenv or by hand, and checks each exact version against a public security list: the Node.js security list for Node.js, and OSV for Go and pnpm. Python, Bun, Deno and Ruby are listed on the **Machine scan** card but not checked yet. A tool pacman installed is left to the Arch advisory check, so nothing is reported twice.
 
@@ -130,7 +130,7 @@ For example, Node.js 26.13.1 and 26.15.0 are flagged for a Critical flaw fixed i
 
 ## Kernel security fixes (`kernel-cve`)
 
-> **Coming in v1.5.0.** The developer tools and kernel checks described here are merged into main ([pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43)) and are not in a release yet. You get them by installing from main, or with v1.5.0.
+> **Merged, not released yet.** The developer tools and kernel checks described here are merged into main ([pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43)) and are not in a release yet. You get them by installing from main, or with the next release.
 
 From the **Kernel security fixes** check (`kernel_cves`), on by default. It reads the kernel you are running (`7.3.10-4-omarchy` is Linux 7.3.10), asks OSV which known flaws affect that exact version, and checks each flaw's version ranges itself, so serious kernel flaws show before the Arch tracker lists them. A flaw the Arch check already lists is left to it. Each finding says whether this computer is exposed right now, in words and with its own shape:
 
@@ -141,7 +141,7 @@ From the **Kernel security fixes** check (`kernel_cves`), on by default. It read
 | **Fix installed, reboot needed** | ▣ | A newer kernel with the fix is installed but not running | **Warning** |
 | **Exposure unknown** | ? | OmaKeel does not know which module the flaw needs | **Warning** when Critical, **Quiet** when High |
 
-A flaw on CISA's exploited list is **Urgent** unless its fix is installed. An urgent finding cannot be dismissed as expected; a quiet or warning one can, and a dismissed **Not exposed right now** flaw comes back when its module loads. Answers are saved for 24 hours; offline, OmaKeel uses saved answers up to 30 days old with one quiet note, and never raises an alarm.
+A flaw on CISA's exploited list is **Urgent** unless its fix is installed. An urgent finding cannot be dismissed as expected; a quiet or warning one can, and a dismissed **Not exposed right now** flaw comes back when it becomes urgent: its module loads and a fixed kernel is out. With no fix yet, a loaded module makes it a **Warning**, and the dismissal holds. Answers are saved for 24 hours; offline, OmaKeel uses saved answers up to 30 days old with one quiet note, and never raises an alarm.
 
 ## Drift
 
@@ -149,7 +149,7 @@ Each scan is compared with the previous one: `+N new` and `-N resolved`. Drift i
 
 ## Tool notices (`tool-*`)
 
-Quiet hints about what could not be checked. When arch-audit is missing or failed, or KEV is not available, and nothing is urgent or a warning, the bar shows a neutral **?** instead of hiding, so a partial scan never looks all clear.
+Quiet hints about what could not be checked. When arch-audit is missing or failed, or KEV is not available, or (with the opt-in deep Docker scan) an image or running container could not be read, Trivy is missing, or Docker refused the scan, and nothing is urgent or a warning, the bar shows a neutral **?** instead of hiding, so a partial scan never looks all clear.
 
 ## Snoozes
 

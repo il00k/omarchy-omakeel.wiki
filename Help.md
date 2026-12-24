@@ -2,7 +2,7 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
-> **Coming in v1.5.0.** The **Developer tools** and **Kernel security fixes** checks on this page are merged into main ([pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43)) and are not in a release yet. You get them by installing from main, or with v1.5.0.
+> **Merged, not released yet.** The **Developer tools** and **Kernel security fixes** checks on this page are merged into main ([pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43)) and are not in a release yet. You get them by installing from main, or with the next release.
 
 This page lists every view, control, key, and command in OmaKeel as installed from the main branch (1.4.2 and the fixes merged since). If you have just installed it, start with the [[Quick Start]]. To learn what to do with a finding, read [How to use OmaKeel day to day](#how-to-use-omakeel-day-to-day), [What to do with each finding](#what-to-do-with-each-finding), and [Pin, dismiss, snooze, or fix](#pin-dismiss-snooze-or-fix).
 
@@ -101,9 +101,34 @@ A container is a program Docker runs from an **image**, a saved copy of that pro
 
 Removing a container keeps your images, and keeps any data you stored in a Docker volume. Data stored only inside the container is lost, so check where your app keeps its data before you remove it.
 
+### Developer tools (Node.js, Python, Go and more)
+
+These findings come from the **Developer tools** check. A developer tool is a program such as Node.js, Python or Go that runs code you or your projects write. Tools you installed with pacman are checked by the Arch advisory check, like every other package. This check covers the ones pacman does not know about: tools installed by mise, nvm, asdf or pyenv, or by hand. Node.js, pnpm and Go are checked against public security lists; Python, Bun, Deno and Ruby installed outside pacman are listed on the **Machine scan** card but not checked yet.
+
+- **"Node.js 26.13.1 has a known security flaw"** (`runtime:node:26.13.1`): a Critical or High flaw is known in that exact version. The card says where it is installed (for example "Installed by mise at ~/.local/share/mise/installs/node/26.13.1"), which flaws (with links to NVD), and the first release that fixes them.
+  - **Your default version** (Urgent): the version you get when you type `node` outside a project. Run the command shown, such as `mise use -g node@26.15.1`, to install the fixed release and make it your default. OmaKeel never runs it.
+  - **Installed, not your default** (Warning): it is on disk, but only runs when a project asks for it, so it matters less. If no project needs it any more, the command shown, such as `mise uninstall node@26.13.1`, removes it. If a project still asks for it, move that project to the fixed release.
+  - **No fixed release yet** (Quiet): there is nothing to install yet. OmaKeel shows the command once a fix is out.
+  - **Installed by hand**: OmaKeel cannot tell which installer put it there, so it shows no command. Update it the way you installed it.
+  - **Default unknown** (Warning): OmaKeel could not tell whether this is your default version (for example an nvm default of `lts/*`). It shows no command; check whether you still use it, then update or remove it with the tool that installed it.
+- **"OmaKeel could not read mise's list of tools"**: mise answered in a way OmaKeel could not read. Run `mise ls` in a terminal, then rescan.
+- The **Machine scan** card on the **Checks** tab lists every tool OmaKeel found, with its version, how it was installed, whether it is your default, and whether it was checked. A tool with no public list OmaKeel trusts yet (Python, Bun, Deno and Ruby installed outside pacman) is listed but not checked.
+
+### Kernel security fixes
+
+These findings come from the **Kernel security fixes** check. The kernel is the core of Linux. OmaKeel asks a public list (OSV) which known flaws affect the exact kernel you are running, so you hear about serious ones before the Arch tracker lists them. OSV is slow to answer for a kernel, so the first scan of a day can take up to about a minute longer; the answer is saved for 24 hours, so later scans that day are quick.
+
+- **"Your Linux kernel (7.3.10) has a known security flaw: CVE-…"** (`kernel-cve:<CVE id>`). The card says whether this computer is exposed right now, in words and with a shape:
+  - **■ Active exposure** (Urgent): the part of Linux the flaw is in is loaded right now. Run `omarchy update`, then restart the computer, as soon as Arch ships a kernel with the fix (the card names the version).
+  - **□ Not exposed right now (module not loaded)** (Quiet): the part it is in, a kernel module such as `tls`, is not loaded. Linux can load a module by itself when a program asks for it, so still update the kernel when a fix is available.
+  - **▣ Fix installed, reboot needed** (Warning): a kernel with the fix is already installed. Restart the computer to start it (`systemctl reboot`).
+  - **? Exposure unknown**: OmaKeel does not know which part of Linux the flaw is in. Update the kernel when a fix is available.
+- **Expected**: a flaw in a module you never use. Press **Dismiss as expected**. It comes back if it becomes urgent: the module loads and a fixed kernel is out.
+- **"Developer tools and kernel could not be checked"** or **"… were checked with saved results"**: OmaKeel could not reach the public lists. Nothing was flagged because of it. See [Troubleshooting](https://github.com/il00k/omarchy-omakeel/wiki/Troubleshooting#developer-tools-or-the-kernel-were-not-checked).
+
 ### Deep Docker security scan
 
-> **In review, coming in v1.5.0.** The Deep Docker security scan described here is in [pull request #41](https://github.com/il00k/omarchy-omakeel/pull/41), which is not merged yet. It is coming in v1.5.0. Until then, OmaKeel does not show this switch or these cards.
+> **In review.** The Deep Docker security scan described here is in [pull request #41](https://github.com/il00k/omarchy-omakeel/pull/41), which is not merged yet. Until it is, OmaKeel does not show this switch or these cards.
 
 These cards appear only after you turn on **Deep Docker security scan** on the **Checks** tab. It is off by default because it costs something: Trivy, a free scanner, downloads a list of known security holes (about 50 to 80 MB, at most once a day), and reading each image keeps your disk busy for a while. On a spinning hard drive you may hear it. OmaKeel reads each image at most once a day, one at a time, and for at most a few minutes per scan; images it did not reach in that time wait for the next scan. It reads at most 40 images, running containers' images first: any more are not read on any scan, and a quiet note says so. It never downloads an image and never starts, stops or changes a container.
 
@@ -293,17 +318,21 @@ Each check has an **On** or **Off** switch and a hint that says what it reads or
 | **Firewall and ports** | `exposure` | On |
 | **AI agents and MCP servers** | `agents` | On |
 | **Docker containers and images** | `docker` | On |
+| **Developer tools (Node.js, Python, Go and more)** | `runtimes` | On |
+| **Kernel security fixes** | `kernel_cves` | On |
 | **Malicious and vulnerable packages (OSV)** | `osv` | Off |
 | **CVE scores and summaries (CIRCL)** | `circl` | Off |
 | **Desktop alert for exploited packages** | `kev_notify` | Off |
 | **Firmware updates (fwupd)** | `firmware` | Off |
 | **Stale apps** | `stale_apps` | Off |
 | **Newer Docker images online** | `docker_updates` | Off |
-| **Developer tools (Node.js, Python, Go and more)** | `runtimes` | On |
-| **Kernel security fixes** | `kernel_cves` | On |
-| **Deep Docker security scan** (in review, coming in v1.5.0, [PR #41](https://github.com/il00k/omarchy-omakeel/pull/41)) | `docker_deep` | Off |
+| **Deep Docker security scan** | `docker_deep` | Off |
 
-When a switched-on check needs a tool that is not installed, the tab also shows **Install a tool to enable a check**. **Copy command** copies the install command. OmaKeel never runs it. See [[Opt-in intelligence|Opt-in checks and prerequisites]] for what each opt-in check sends.
+Below the switches, the **Machine scan** card shows what the last scan checked: "Checked 4 developer tools and your running kernel (7.3.10) on …", then one line per tool (its version, how it was installed, whether it is your default, and whether a serious flaw was found), a line for the kernel, "Reboot needed to finish a kernel update" when a newer kernel waits, and "Using saved results from …" when the lists could not be reached. So a clean machine still shows that it was looked at.
+
+With **Deep Docker security scan** on, its own card below the switches says, one line at a time, what that scan found: risky settings on running containers, images with known security holes at each level, images with files that look like keys, and anything it could not read. Each line starts with its state's shape and says it in words. It shows when images were last read, and a **How do I know I'm protected?** note on what the scan does and does not cover. See [Deep Docker security scan](#deep-docker-security-scan).
+
+When a switched-on check needs a tool that is not installed, the tab also shows **Install a tool to enable a check**. **Copy command** copies the install command. OmaKeel never runs it. See [Opt-in intelligence](https://github.com/il00k/omarchy-omakeel/wiki/Opt-in-checks-and-prerequisites) for what each opt-in check sends.
 
 ### Display
 
@@ -370,7 +399,7 @@ A button appears only when it applies to the selected finding. The copy buttons 
 
 Under these buttons, the board says what the last pin, dismissal, or restore did, in words: for example "Pinning…", "Dismissed as expected.", "Restored.", or "Could not pin:" followed by the reason.
 
-In the **CVEs** card, a CVE id and **Arch Security Tracker** both open the Arch page for that CVE. **NVD** opens its NVD page. For a CVE inside a Docker image there is no Arch link: the id and **NVD** both open NVD. An underlined OWASP tag opens its reference page.
+In the **CVEs** card, a CVE id and **Arch Security Tracker** both open the Arch page for that CVE. **NVD** opens its NVD page. For a CVE in a developer tool, the kernel, or a Docker image there is no Arch link: the id and **NVD** both open NVD. An underlined OWASP tag opens its reference page.
 
 ### Send to agent
 
@@ -446,6 +475,9 @@ python3 bin/omakeel-scan dismiss exposure:tcp:9000         # hide one expected f
 python3 bin/omakeel-scan config                            # show the check switches
 python3 bin/omakeel-scan config --set kernel=off           # switch a check on or off
 python3 bin/omakeel-scan config --set docker=off           # stop checking Docker containers and images
+python3 bin/omakeel-scan config --set runtimes=off         # stop checking developer tools (Node.js, Go, ...)
+python3 bin/omakeel-scan config --set kernel_cves=off      # stop checking the running kernel for known flaws
+python3 bin/omakeel-scan config --set docker_deep=on       # turn on the opt-in deep Docker security scan
 python3 bin/omakeel-scan config --set board_width=1200 --set board_height=800  # save a board size in pixels
 python3 bin/omakeel-scan config --set board_width=default  # go back to the default width
 python3 bin/omakeel-scan config --set board_expanded=on    # open the board expanded
