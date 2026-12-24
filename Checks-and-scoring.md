@@ -108,7 +108,7 @@ From one opt-in switch, off by default, which needs the Docker check on. Trivy r
 - An image that could not be read, or is still waiting, is never an all clear: its cards are never counted as resolved, it keeps its earlier snoozes, and the bar shows **?**.
 - A running container whose settings cannot be read (for example more than 200 mounts) is left out on its own, and the board says not every container was checked instead of showing all clear.
 - The image and container cards can be dismissed as expected, for example a harmless test key inside a public image, except a KEV hole in a running container, which is Urgent. None of the deep scan's notices can be dismissed for good (Trivy not installed, older data, an image not read or waiting, images past the 40 OmaKeel reads or not described by Docker, running containers' settings not read in full or in part, the exploited list missing, the scan unable to run), like every check that cannot run.
-- Full details: [docs/scoring.md](https://github.com/il00k/omarchy-omakeel/blob/feat/docker-deep-security-scan/docs/scoring.md#deep-docker-security-scan-docker_deep) on the PR branch.
+- Full details: [docs/scoring.md](https://github.com/il00k/omarchy-omakeel/blob/main/docs/scoring.md#deep-docker-security-scan-docker_deep) (this section is on `main` once pull request #41 is merged).
 
 ## Developer tools (`runtime-cve`)
 

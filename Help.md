@@ -124,7 +124,7 @@ These findings come from the **Kernel security fixes** check. The kernel is the 
   - **▣ Fix installed, reboot needed** (Warning): a kernel with the fix is already installed. Restart the computer to start it (`systemctl reboot`).
   - **? Exposure unknown**: OmaKeel does not know which part of Linux the flaw is in. Update the kernel when a fix is available.
 - **Expected**: a flaw in a module you never use. Press **Dismiss as expected**. It comes back if it becomes urgent: the module loads and a fixed kernel is out.
-- **"Developer tools and kernel could not be checked"** or **"… were checked with saved results"**: OmaKeel could not reach the public lists. Nothing was flagged because of it. See [Troubleshooting](https://github.com/il00k/omarchy-omakeel/wiki/Troubleshooting#developer-tools-or-the-kernel-were-not-checked).
+- **"Developer tools and kernel could not be checked"** or **"… were checked with saved results"**: OmaKeel could not reach the public lists. Nothing was flagged because of it. See [[Troubleshooting]].
 
 ### Deep Docker security scan
 
