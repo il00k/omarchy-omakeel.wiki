@@ -2,7 +2,7 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
-> **Merged, not released yet.** The **Developer tools** and **Kernel security fixes** checks on this page are merged into main ([pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43)) and are not in a release yet. You get them by installing from main, or with the next release.
+> **New in v1.5.0.** The **Developer tools** and **Kernel security fixes** checks on this page are new in OmaKeel v1.5.0 ([pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43)).
 
 OmaKeel gives every finding one of three levels. Only **Urgent** and **Warning** light the bar. **Quiet** appears on the review board only.
 
@@ -87,7 +87,7 @@ From the `docker` check, on by default. It reads your running containers and you
 
 ## Deep Docker security scan (`docker_deep`)
 
-> **In review.** The Deep Docker security scan described here is in [pull request #41](https://github.com/il00k/omarchy-omakeel/pull/41), which is not merged yet. Until it is, OmaKeel does not show this switch or these cards.
+> **New in v1.5.0.** The Deep Docker security scan described here is new in OmaKeel v1.5.0 ([pull request #41](https://github.com/il00k/omarchy-omakeel/pull/41)).
 
 From one opt-in switch, off by default, which needs the Docker check on. Trivy reads your images from Docker's own copy (it never downloads one, and never scans licenses), and one narrow read-only Docker command reads how running containers are set up. Nothing uses `sudo`, and nothing is changed.
 
@@ -108,11 +108,11 @@ From one opt-in switch, off by default, which needs the Docker check on. Trivy r
 - An image that could not be read, or is still waiting, is never an all clear: its cards are never counted as resolved, it keeps its earlier snoozes, and the bar shows **?**.
 - A running container whose settings cannot be read (for example more than 200 mounts) is left out on its own, and the board says not every container was checked instead of showing all clear.
 - The image and container cards can be dismissed as expected, for example a harmless test key inside a public image, except a KEV hole in a running container, which is Urgent. None of the deep scan's notices can be dismissed for good (Trivy not installed, older data, an image not read or waiting, images past the 40 OmaKeel reads or not described by Docker, running containers' settings not read in full or in part, the exploited list missing, the scan unable to run), like every check that cannot run.
-- Full details: [docs/scoring.md](https://github.com/il00k/omarchy-omakeel/blob/main/docs/scoring.md#deep-docker-security-scan-docker_deep) (this section is on `main` once pull request #41 is merged).
+- Full details: [docs/scoring.md](https://github.com/il00k/omarchy-omakeel/blob/main/docs/scoring.md#deep-docker-security-scan-docker_deep).
 
 ## Developer tools (`runtime-cve`)
 
-> **Merged, not released yet.** The developer tools and kernel checks described here are merged into main ([pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43)) and are not in a release yet. You get them by installing from main, or with the next release.
+> **New in v1.5.0.** The developer tools and kernel checks described here are new in OmaKeel v1.5.0 ([pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43)).
 
 From the **Developer tools** check (`runtimes`), on by default. It finds Node.js, pnpm, Bun, Python, Go, Deno and Ruby installed outside pacman, by mise, nvm, asdf, pyenv or by hand, and checks each exact version against a public security list: the Node.js security list for Node.js, and OSV for Go and pnpm. Python, Bun, Deno and Ruby are listed on the **Machine scan** card but not checked yet. A tool pacman installed is left to the Arch advisory check, so nothing is reported twice.
 
@@ -130,7 +130,7 @@ For example, Node.js 26.13.1 and 26.15.0 are flagged for a Critical flaw fixed i
 
 ## Kernel security fixes (`kernel-cve`)
 
-> **Merged, not released yet.** The developer tools and kernel checks described here are merged into main ([pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43)) and are not in a release yet. You get them by installing from main, or with the next release.
+> **New in v1.5.0.** The developer tools and kernel checks described here are new in OmaKeel v1.5.0 ([pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43)).
 
 From the **Kernel security fixes** check (`kernel_cves`), on by default. It reads the kernel you are running (`7.3.10-4-omarchy` is Linux 7.3.10), asks OSV which known flaws affect that exact version, and checks each flaw's version ranges itself, so serious kernel flaws show before the Arch tracker lists them. A flaw the Arch check already lists is left to it. Each finding says whether this computer is exposed right now, in words and with its own shape:
 

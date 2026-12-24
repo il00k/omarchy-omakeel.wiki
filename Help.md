@@ -2,9 +2,9 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
-> **Merged, not released yet.** The **Developer tools** and **Kernel security fixes** checks on this page are merged into main ([pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43)) and are not in a release yet. You get them by installing from main, or with the next release.
+> **New in v1.5.0.** The **Developer tools** and **Kernel security fixes** checks on this page are new in OmaKeel v1.5.0 ([pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43)).
 
-This page lists every view, control, key, and command in OmaKeel as installed from the main branch (1.4.2 and the fixes merged since). If you have just installed it, start with the [[Quick Start]]. To learn what to do with a finding, read [How to use OmaKeel day to day](#how-to-use-omakeel-day-to-day), [What to do with each finding](#what-to-do-with-each-finding), and [Pin, dismiss, snooze, or fix](#pin-dismiss-snooze-or-fix).
+This page lists every view, control, key, and command in OmaKeel 1.5.0. If you have just installed it, start with the [[Quick Start]]. To learn what to do with a finding, read [How to use OmaKeel day to day](#how-to-use-omakeel-day-to-day), [What to do with each finding](#what-to-do-with-each-finding), and [Pin, dismiss, snooze, or fix](#pin-dismiss-snooze-or-fix).
 
 ## How to use OmaKeel day to day
 
@@ -128,7 +128,7 @@ These findings come from the **Kernel security fixes** check. The kernel is the 
 
 ### Deep Docker security scan
 
-> **In review.** The Deep Docker security scan described here is in [pull request #41](https://github.com/il00k/omarchy-omakeel/pull/41), which is not merged yet. Until it is, OmaKeel does not show this switch or these cards.
+> **New in v1.5.0.** The Deep Docker security scan described here is new in OmaKeel v1.5.0 ([pull request #41](https://github.com/il00k/omarchy-omakeel/pull/41)).
 
 These cards appear only after you turn on **Deep Docker security scan** on the **Checks** tab. It is off by default because it costs something: Trivy, a free scanner, downloads a list of known security holes (about 50 to 80 MB, at most once a day), and reading each image keeps your disk busy for a while. On a spinning hard drive you may hear it. OmaKeel reads each image at most once a day, one at a time, and for at most a few minutes per scan; images it did not reach in that time wait for the next scan. It reads at most 40 images, running containers' images first: any more are not read on any scan, and a quiet note says so. It never downloads an image and never starts, stops or changes a container.
 

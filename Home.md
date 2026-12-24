@@ -2,15 +2,15 @@
 
 **Pages:** [[Home]] · [[Quick Start]] · [[Help]] · [[Installation and removal]] · [[Checks and scoring]] · [[AI agent and MCP audit]] · [[Opt-in checks and prerequisites]] · [[The board]] · [[Troubleshooting]]
 
-> **Merged, not released yet.** The **Developer tools** and **Kernel security fixes** checks on this page are merged into main ([pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43)) and are not in a release yet. You get them by installing from main, or with the next release.
+> **New in v1.5.0.** The **Developer tools** and **Kernel security fixes** checks on this page are new in OmaKeel v1.5.0 ([pull request #43](https://github.com/il00k/omarchy-omakeel/pull/43)).
 
 ![OmaKeel preview](https://raw.githubusercontent.com/il00k/omarchy-omakeel/main/preview.png)
 
-OmaKeel (v1.4.2) is a quiet security posture monitor for the Omarchy bar. It stays hidden while your machine is clean, and when something needs attention it says what, why it matters here, and how to fix it.
+OmaKeel (v1.5.0) is a quiet security posture monitor for the Omarchy bar. It stays hidden while your machine is clean, and when something needs attention it says what, why it matters here, and how to fix it.
 
 It ranks findings by their real blast radius on this machine: whether an exploited CVE is loaded by a running program, whether a service is reachable past the firewall, whether a kernel fix is waiting for a reboot, and whether your developer tools (Node.js, Go, pnpm and more) or the running kernel have a known serious flaw. It also audits the AI agent setup in your home folder (Claude Code, Codex, Gemini, Cursor, Grok, T3, the shared `.agents` skills, OpenCode, and `.mcp.json`). That check is offline and static. It never runs an agent or an MCP server.
 
-These pages describe the main branch. The status shapes, the **Display** options and the **Always show icon in bar** switch are merged into main ([PR #34](https://github.com/il00k/omarchy-omakeel/pull/34)) and are not in a release yet: the latest release is still 1.4.2.
+These pages describe OmaKeel v1.5.0. The status shapes, the **Display** options and the **Always show icon in bar** switch ([PR #34](https://github.com/il00k/omarchy-omakeel/pull/34)) are new in v1.5.0.
 
 - Repository: [github.com/il00k/omarchy-omakeel](https://github.com/il00k/omarchy-omakeel)
 - Plugin id: `io.github.il00k.omakeel`
@@ -37,9 +37,9 @@ Each level has its own shape on the bar, the card and the board, so it never dep
 - **Verified fixes.** Each package fix is checked against your configured mirror with `checkupdates`.
 - **AI agent and MCP audit**, with a shared **MCP servers** view and a pinned baseline for drift.
 - **Docker containers and images**, on by default and silent when Docker is not installed or not running: running containers on an old copy of their software, containers still on an older copy than the one already downloaded, and unused images filling the disk. It runs only Docker commands that read, and never downloads, stops, removes or changes anything.
-- **Deep Docker security scan** (in review in [PR #41](https://github.com/il00k/omarchy-omakeel/pull/41)): one opt-in switch, off by default. Trivy reads your Docker images for known security holes (High and Critical CVEs), files that look like passwords or keys (only the path is shown, never the key) and risky build settings, and running containers are checked for privileged mode, host networking and a shared `docker.sock`. See [[Checks and scoring]].
+- **Deep Docker security scan** (new in v1.5.0, [PR #41](https://github.com/il00k/omarchy-omakeel/pull/41)): one opt-in switch, off by default. Trivy reads your Docker images for known security holes (High and Critical CVEs), files that look like passwords or keys (only the path is shown, never the key) and risky build settings, and running containers are checked for privileged mode, host networking and a shared `docker.sock`. See [[Checks and scoring]].
 - **Developer tools and kernel security fixes**: two checks, on by default, that scan the machine itself. **Developer tools** finds Node.js, pnpm, Go, Python, Bun, Deno and Ruby installed outside pacman (by mise, nvm, asdf, pyenv or by hand). It checks the exact version of Node.js, pnpm and Go against public security lists (the Node.js security list and OSV); Python, Bun, Deno and Ruby are listed but not checked yet. A flagged tool shows where it is installed, the fixed release and a command to copy such as `mise use -g node@26.15.1`. **Kernel security fixes** asks a public security list (OSV) which known flaws affect the exact kernel you run, before the Arch tracker lists them, and labels each one **■ Active exposure**, **□ Not exposed right now (module not loaded)**, **▣ Fix installed, reboot needed** or **? Exposure unknown**. Only version numbers are sent, answers are saved for 24 hours, and offline costs one quiet note. See [[Checks and scoring]].
-- **Opt-in intelligence**: OSV.dev lookups, CIRCL CVE details, KEV desktop alerts, firmware updates, stale apps, newer Docker images on Docker Hub, and the Deep Docker security scan (in review), all off by default.
+- **Opt-in intelligence**: OSV.dev lookups, CIRCL CVE details, KEV desktop alerts, firmware updates, stale apps, newer Docker images on Docker Hub, and the Deep Docker security scan (new in v1.5.0), all off by default.
 - **Send to agent** and **Copy fix prompt**, both only on your click. **Send to agent** first shows what will launch and waits for you to confirm with **Launch <agent>**.
 - **Read-only.** The scanner never runs `sudo`, never writes to `/etc`, never changes the firewall, runs only Docker commands that read, never runs a version manager, a shim or anything from a project folder, and runs `trivy` (opt-in deep Docker scan) only with a fixed argument list.
 
